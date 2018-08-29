@@ -1,9 +1,9 @@
 # Display Layout
 The Display is split similarly to sections of a chess-board. 
 * The upper section (above the 3 red lines) of the E-Paper is used to display the current date, a weather icon, the temperature and humidity. 
-*Below that section, the month name and number of month (8 for August) is shown. 
-*Below that, the weekdays are shown. The red circle automatically moves to the current day of the week.
-*Next comes the Calendar section. It's split in a matrix of 7x6 rectangles and extends to the end of the display. The current day of the month (e.g. 28th) is marked with a black square. Any events in your calendar will be marked with a red circle.
+* Below that section, the month name and number of month (8 for August) is shown. 
+* Below that, the weekdays are shown. The red circle automatically moves to the current day of the week.
+* Next comes the Calendar section. It's split in a matrix of 7x6 rectangles and extends to the end of the display. The current day of the month (e.g. 28th) is marked with a black square. Any events in your calendar will be marked with a red circle.
 
 # Bitmaps
 The E-Paper Calendar software uses pre-made bitmap-images to display them on the screen. The Imagedraw module of the Pillow library could also be used but there are 2 main reasons no to:
