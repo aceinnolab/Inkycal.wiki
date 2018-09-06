@@ -132,23 +132,99 @@ Parses the data from openweathermap's api, storing the 'usable' information.
 * `         draw(wiconplace, open(wpath+weathericons[weathericon]+'.bmp'))`
 Finds the correct weather icon and displays it at the correct poition
 
-            space1=Image.new('1', (115,25), color=255)
+*           space1=Image.new('1', (115,25), color=255)
             measure1= ImageDraw.Draw(space1)
             date = ImageDraw.Draw(space1)
             date.text((2, 3), (time.strftime('%a %-d %b %y')),  font=font, fill=0)
             rotate1 = space1.rotate(270,  expand=1)
             image.paste(rotate1, (595,20))
+This section handles the date and displays it in a nice format. It looks a little more complex as it as to be rotated.
 
-            space2 = Image.new('1', (50,35), color=255)
+*           space2 = Image.new('1', (50,35), color=255)
             measure2= ImageDraw.Draw(space2)
             temperature = ImageDraw.Draw(space2)
             temperature.text((2, 8), (Temperature + " °C"),  fill=0 ,font=font)
             rotate2 = space2.rotate(270,  expand=1)
             image.paste(rotate2, (605,334))
+This section handles the temperature and displays it on the top right corner. It looks a little more complex as it as to be rotated.
 
-            space3 = Image.new('1', (50,35), color=255)
+*          space3 = Image.new('1', (50,35), color=255)
             measure3= ImageDraw.Draw(space3)
             humidity = ImageDraw.Draw(space3)
             humidity.text((4, 8), (Humidity +'%'),  fill=0 ,font=font)
             rotate3 = space3.rotate(270,  expand=1)
-            image.paste(rotate3, (570,334))`
+            image.paste(rotate3, (570,334))
+And again, here the humidity is fetched from openweathermap and displayed just below the temperature.
+
+# Weekday handling
+*           if calendar.firstweekday() == 0:
+                draw(weekdaysmon[(time.strftime("%a"))], weekday)
+            if calendar.firstweekday() == 6:
+                draw(weekdayssun[(time.strftime("%a"))], weekday)
+Handle the current weekday (e.g. mon)
+*           print('It is currently:',time.strftime('%a %-d %b %y'))
+            print('The current time is:', time.strftime('%H:%M'))
+Just for confirming that the time and date are correct. If the calendar displays a wrong date (e.g. 4th April when in your country it's still the third) this can help debug the issue. 
+
+# Parsing Events
+*           elist = []
+            for events in c.events:
+                if str(time.year) in str((events.begin).format('YYYY')):
+                    if str(time.month) in str((events.begin).format('M')):
+                        elist.append(int((events.begin).format('D')))
+            print('In this month, you have',len(elist),'Events')
+We create a list, find out when you events are taking place and prepare a list for later use. At the end of the loop, it's deleted since events can also be deleted from any icalendar.
+
+*           for x in elist:
+                if x in cal[0]:
+                    draw(positions['a'+str(cal[0].index(x)+1)] ,eventicon)
+                if x in cal[1]:
+                    draw(positions['b'+str(cal[1].index(x)+1)] ,eventicon)
+                if x in cal[2]:
+                    draw(positions['c'+str(cal[2].index(x)+1)] ,eventicon)
+                if x in cal[3]:
+                    draw(positions['d'+str(cal[3].index(x)+1)] ,eventicon)
+                if x in cal[4]:
+                    draw(positions['e'+str(cal[4].index(x)+1)] ,eventicon)
+                try:
+                    if x in cal[5]:
+                        draw(positions['f'+str(cal[5].index(x)+1)] ,eventicon)
+                except IndexError:
+                    pass
+Here, the list with your events is processed further. Using the chess layout from before, it displays a red circle on any day/ days which contain an event.
+
+# Day of the month handler
+*           today = time.day
+            if today in cal[0]:
+                draw(positions['a'+str(cal[0].index(today)+1)] ,dateicon)
+            if today in cal[1]:
+                draw(positions['b'+str(cal[1].index(today)+1)] ,dateicon)
+            if today in cal[2]:
+                draw(positions['c'+str(cal[2].index(today)+1)] ,dateicon)
+            if today in cal[3]:
+                draw(positions['d'+str(cal[3].index(today)+1)] ,dateicon)
+            if today in cal[4]:
+                draw(positions['e'+str(cal[4].index(today)+1)] ,dateicon)
+            try:
+                if today in cal[5]:
+                    draw(positions['f'+str(cal[5].index(today)+1)] ,dateicon)
+            except IndexError:
+                    pass
+So far, python has created a calendar but doesn't yet know what day it is (xD). The above section handles that.
+
+# Final part
+*           draw(tempplace, tempicon)
+            draw(humplace, humicon)
+            epd.display_frame(epd.get_frame_buffer(image))
+In the last part, a temperature and a humidity icon are displayed on the top right corner of the E-Paper.
+Then, the finished image, which only existed in memory, is passed on to the E-Paper. It converts black to white, white to black and grey to red. This is also the reason why all icons have inverted colours. After transmission, it takes about 30s to fully update the screen with the latest info.
+*           del elist[:]
+The list containing the events and their dates is deleted so everything's fine even if you delete an event from your iCal calendar.
+*           for i in range(1):
+                nexthour = ((60 - int(time.strftime("%-M")))*60) - (int(time.strftime("%-S")))
+                sleep(nexthour)
+Finally, the E-Paper is put to sleep until the next full hour. As it takes some time to finish all these processes, the screen starts updating exactly 1min and 40 seconds past each full hour.
+
+That's all there is. Thanks for reading until the very end :)
+
+Unfortunately, I'm by no means an expert in Python. If you have any suggestions or improvement ideas, please try them out first (to confirm they work) and lastly send the suggestion (via issues for now). Thanks for contributing.
