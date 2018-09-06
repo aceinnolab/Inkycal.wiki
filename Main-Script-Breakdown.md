@@ -72,8 +72,83 @@ All of these are simply paths to icons. The font specifies the font to write the
 
 The Python Image library, Pillow (a fork of PIL), uses pixel positions to assign a place. For example, (416,3) means 416 pixels to the right (x-coordinate) and 3 pixels down (y-coordinate). Since the Calendar is used vertically, but intended to be used horizontally, it leads to a bit of confusion with the correct co-ordinates. Simply ignore this section
 
-Next, we have a `positions` dictionary. 
+Next, we have a `positions` dictionary. This one does a clever job. Instead of re-typing (416, 3), we store this as a name. The naming is derived from a chess board. For 'a5', it means first row, 5th coloumn. It's used as the template on where the days of the month go.
 
+`weathericons` is yet another dictionary. Openweathermap sends a response (like `01d`, which means it's sunny and daytime). Through this dictionary, the Calendar understands what the values mean. Each of these names (`wi-day-sunny`) presents an icon. 
 
+## Main Loop
+* `def main():
+*    while True:`
+After all parameters have been stored nicely, the main loop starts. It also means that it won't stop by itself unless there is a good reason to (invalid openweathermap api key, invalid location, invalid iCal url or network loss).
 
+## Timer and Calibration
+* `time = datetime.now()
+        hour = int(time.strftime("%-H"))
+        for i in range(1):
+            if hour is 0:
+                calibration()
+            if hour is 12:
+                calibration()
+            if hour is 18: #change to 18
+                calibration()`
+Here, the hour integer is found and parsed. the program checks if it's midnight, midday or 6 pm. If it is, it starts the Calibration. During the calibration process, the screen will display a single colour throughout the screen (first black, then red and lastly white). If the calibration is not performed, the screen starts to show 'ghosting'. A few pixels will then not show the desired colour, making the screen look a bit dull.
 
+## The Template 
+* `image = Image.new('L', (EPD_WIDTH, EPD_HEIGHT), 255)
+            draw = (ImageDraw.Draw(image)).bitmap           
+            draw(monthplace, Image.open(mpath+str(time.strftime("%B"))+'.bmp'))
+            if calendar.firstweekday() == 0:
+                draw(weekplace, weekmon)                
+            if calendar.firstweekday() == 6:
+                draw(weekplace, weeksun)      
+            draw(barplace, bar) `
+First, we create a new, white image. Then we paste the name of the month (e.g. November) to the correct place. Next, the weekday's names are displayed. If you set Sunday as the first weekday, it will show the correct icon as well.
+
+* `            for i in cal[0]:
+                draw(positions['a'+str(cal[0].index(i)+1)] ,open(dpath+str(i)+'.bmp'))
+            for i in cal[1]:
+                draw(positions['b'+str(cal[1].index(i)+1)] ,open(dpath+str(i)+'.bmp'))
+            for i in cal[2]:
+                draw(positions['c'+str(cal[2].index(i)+1)] ,open(dpath+str(i)+'.bmp'))
+            for i in cal[3]:
+                draw(positions['d'+str(cal[3].index(i)+1)] ,open(dpath+str(i)+'.bmp'))
+            for i in cal[4]:
+                draw(positions['e'+str(cal[4].index(i)+1)] ,open(dpath+str(i)+'.bmp'))
+            try:
+                for i in cal[5]:
+                    draw(positions['f'+str(cal[5].index(i)+1)] ,Image.open(dpath+str(i)+'.bmp'))
+            except IndexError:
+                pass `
+In this part, the calendar generated in python is displayed on the E-Paper. 'a' refers to the chess-board like layout.
+
+## Openweathermap API
+*  `        owm = pyowm.OWM('Your Openweathermap API')
+            observation = owm.weather_at_place('Your City, Your Country Name')
+            weather = observation.get_weather()
+            weathericon = weather.get_weather_icon_name()
+            Temperature = str(int(weather.get_temperature(unit='celsius')['temp']))
+            Humidity = str(weather.get_humidity()`
+Parses the data from openweathermap's api, storing the 'usable' information.
+* `         draw(wiconplace, open(wpath+weathericons[weathericon]+'.bmp'))`
+Finds the correct weather icon and displays it at the correct poition
+
+            space1=Image.new('1', (115,25), color=255)
+            measure1= ImageDraw.Draw(space1)
+            date = ImageDraw.Draw(space1)
+            date.text((2, 3), (time.strftime('%a %-d %b %y')),  font=font, fill=0)
+            rotate1 = space1.rotate(270,  expand=1)
+            image.paste(rotate1, (595,20))
+
+            space2 = Image.new('1', (50,35), color=255)
+            measure2= ImageDraw.Draw(space2)
+            temperature = ImageDraw.Draw(space2)
+            temperature.text((2, 8), (Temperature + " °C"),  fill=0 ,font=font)
+            rotate2 = space2.rotate(270,  expand=1)
+            image.paste(rotate2, (605,334))
+
+            space3 = Image.new('1', (50,35), color=255)
+            measure3= ImageDraw.Draw(space3)
+            humidity = ImageDraw.Draw(space3)
+            humidity.text((4, 8), (Humidity +'%'),  fill=0 ,font=font)
+            rotate3 = space3.rotate(270,  expand=1)
+            image.paste(rotate3, (570,334))`
