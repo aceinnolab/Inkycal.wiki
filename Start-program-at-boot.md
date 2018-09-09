@@ -1,2 +1,0 @@
-## Program used for starting the script at boot
-The Installer uses a package named **supervisor** to start the main script at boot. Supervisor is a simple, yet powerful tool to managing and setting up programs at boot. After installing via ˋsudo apt-get install supervisorˋ, a .conf file needs to be created in ˋetc/supervisor/conf.dˋ
