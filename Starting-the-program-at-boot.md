@@ -1,9 +1,12 @@
+**info**: All of the steps below are done automatically by the single-line installer. If the script doesn't start automatically at boot, in 99% of all cases, it comes down to 2 things; 
+1) Incorrect or missing openweathermap api key, city name, country name or incorrect ical url.
+2) No network connection. The script needs to communicate with the servers to fetch data.
+
 ## Program used for starting the script at boot
-
 The Installer uses a package named **supervisor** to start the main script at boot. 
-Supervisor is a simple, yet powerful tool to managing and setting up programs at boot which cannot be started with crontab. 
+Supervisor is a simple, yet powerful tool to managing and setting up programs at boot which cannot be started with crontab. It can also help debug issues by logging errors and output.
 
-Additionally, it doesn't try to start a script with brute force (constantly trying to start the script). It tries to start the program at boot and after a few failed attempts, stops doing so until the next boot.
+What's more, it doesn't try to start a script with brute force (constantly trying to start the script). It tries to start the program at boot and after a few failed attempts, stops doing so until the next boot.
 
 After installing via `sudo apt-get install supervisor`, a .conf file needs to be created in `etc/supervisor/conf.d`. The Installer creates the file `E-Paper.conf`, with the following content:
 
