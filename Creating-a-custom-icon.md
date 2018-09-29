@@ -1,5 +1,3 @@
-# Still incomplete, but will be done soon. Stay tuned.
-
 # Custom icons
 You may wish to change the icons displayed on the E-Paper Display. It's a little bit complicated, but nonetheless easy if you follow the instructions below. 
 
@@ -18,4 +16,10 @@ Export the icon and save it as a jpg file. Then, follow the instructions above (
 
 
 ## Automating the converison
-Since it takes a lot of time and effort to create a single icon, I've written a small python script to do all the operations which are done in GIMP. 
+Since it takes a lot of time and effort to create a single icon, I'm working on a functional converter that will do all the following automatically:
+* Convert jpeg or png to a 16-bit bmp
+* Reduce the colours to just 3 (red, black and white)
+* Rotate the bmp by 90° degrees clockwise
+* Invert the colours of the bmps so they are displayed correctly
+
+**info:** Currently, there is a 3-colour to 2-colour bmp converter in the repo which can be used to add support for 2-colour E-Paper displays. The one for _creating_ the icons is still in progress.
