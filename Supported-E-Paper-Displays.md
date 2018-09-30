@@ -1,4 +1,4 @@
-## List of supported devices with links
+## List of supported displays with links
 1) Waveshare 7.5" E-Paper 3-Colour (black, white and red) display ([link](https://www.waveshare.com/product/modules/oleds-lcds/e-paper/7.5inch-e-paper-hat-b.htm))
 2) Waveshare 7.5" E-Paper 3-Colour (black, white and yellow) display ([link](https://www.waveshare.com/product/modules/oleds-lcds/e-paper/7.5inch-e-paper-c.htm))
 3) Waveshare 7.5" E-Paper 2-Colour (black and white) display ([link](https://www.waveshare.com/product/modules/oleds-lcds/e-paper/7.5inch-e-paper-hat.htm?___SID=U))
