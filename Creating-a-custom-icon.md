@@ -1,5 +1,11 @@
 # Custom icons
-You may wish to change the icons displayed on the E-Paper Display. It's a little bit complicated, but nonetheless easy if you follow the instructions below. 
+You may wish to change the icons displayed on the E-Paper Display as you see fit (maybe by adding a support for different languages?).There are currently two methods to do so.
+
+# 1) The easy method
+It works by using the converter from the [developers-only folder](https://github.com/aceisace/E-Paper-Calendar-with-iCal-sync-and-live-weather/blob/master/For-developers-only/2-Colour-converter.py). Currently, it will transform jpeg, png and bmp files to be used by the Calendar software by converting all colours to pure black and white pixels, without any greyscales. It's _the_ recommended option if you want to create pure black and white images which should not have a red component. It's usage is simple. Simply specify an input folder (containing images which need converting) and an output folder (where the converted images are saved) and execute.
+
+# 2) Legacy method
+Following the procedure below has been confirmed to work and is still recommended for the 3-Colour E-Paper version.
 
 ## Things to consider
 Before creating an icon, remember the following:
@@ -13,13 +19,3 @@ Before creating an icon, remember the following:
 I personally use [Gravit Designer](https://www.designer.io/) to create a icon. First, create a new _canvas_ with the same dimensions as the one you wish to replace. Then, rotate the canvas by 90 Degrees (as the Calendar is also turned by 90 degrees). Then, you can add the number or text in any font and size you like. Smaller fonts are fine but they'll be difficult to read. Keep in mind to use only black, white and red.
 
 Export the icon and save it as a jpg file. Then, follow the instructions above (open the image with GIMP, posterise, rotate, invert, and export the image as a 16-bit .bmp file)
-
-
-## Automating the converison
-Since it takes a lot of time and effort to create a single icon, I'm working on a functional converter that will do all the following automatically:
-* Convert jpeg or png to a 16-bit bmp
-* Reduce the colours to just 3 (red, black and white)
-* Rotate the bmp by 90° degrees clockwise
-* Invert the colours of the bmps so they are displayed correctly
-
-**info:** Currently, there is a 3-colour to 2-colour bmp converter in the repo which can be used to add support for 2-colour E-Paper displays. The one for _creating_ the icons is still in progress.
