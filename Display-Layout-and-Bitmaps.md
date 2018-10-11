@@ -22,4 +22,6 @@ The answer is yes, but it is difficult. These things need to be done first:
 3. The Bitmaps must be rotated and inverted so they are shown correctly on the E-Paper Calendar.
 4. The New Bitmap must have the same name as the old one. Replace the old one or delete it first.
 
-
+## Positions
+If you want to create different icons and icon sizes, below is a short info on how to place them on the correct position:
+--> coming soon
