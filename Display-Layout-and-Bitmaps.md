@@ -23,5 +23,18 @@ The answer is yes, but it is difficult. These things need to be done first:
 4. The New Bitmap must have the same name as the old one. Replace the old one or delete it first.
 
 ## Positions
-If you want to create different icons and icon sizes, below is a short info on how to place them on the correct position:
---> coming soon
+If you want to create different icons and icon sizes, below is a short info on how to place them on the correct position. Please note that the display is limited to 640x384 px (height x width) as is mapped in the following way:
+
+<img src="https://github.com/aceisace/E-Paper-Calendar-with-iCal-sync-and-live-weather/blob/master/Gallery/E-Paper-layout.png" width="600">
+
+First, create your icon and note the dimensions in pixels.
+ 
+<img src="https://github.com/aceisace/E-Paper-Calendar-with-iCal-sync-and-live-weather/blob/master/Gallery/rectangle.png" width="200">
+
+**Example:**
+
+If the picture above is 200x400 px (pixels), and you want to place it on the top left corner, you have to subtract the heigth of the image from the maximum height (640px), which in this case is 640-200 = 420px. The correct x coordinate is 420. 
+
+As the image should go in the left corner, the gap between the left edge is none (i.e. 0 pixels). Hence, the correct y coordinate is 0. 
+
+In summary, if the image above needs to be place in the top left corner, the coordinates are (420,0). Use this tuple to correctly place the image anywhere on the display
