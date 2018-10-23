@@ -6,7 +6,10 @@ In a few sentences, this is what actually happens in the script;
 4) After getting a response, a matching icon is displayed on the Calendar.
 5) The temperature and humidity are also fetched and displayed from openweathermap.
 6) The calendar sleeps until the next full hour, then repeats the steps form 1-5.
-7) 3 times a day, at midnight, 12 am and 6 pm, the Calendar 'flushes' all pixels, maintaining crisp colours on the screen
+7) Thrice a day, at midnight, 12 am and 6 pm, the Calendar 'flushes' all pixels, maintaining crisp colours on the screen
+
+## Attention: 
+**The following breakdown and explanations are based on v1.1. The latest version of this script is v1.3. Some things have changed but more than 90% of the initial script is as it was before. Therefore, not everything below might be up to date.**
 
 ## Breakdown of libraries
 * `epd7in5b` waveshare's library for driving the E-Paper Display
@@ -17,7 +20,7 @@ In a few sentences, this is what actually happens in the script;
 * `datetime` Creates a datestamp on the upper left corner of the E-Paper is the following format: 'Wed 28 Aug 18'
 * `time` is used to create a countdown, triggering a refresh at every full hour
 * `urllib.request` allows calendar urls to be read.
-* `calibration' (module). A simple script written to 'flush' all pixels every once in a while to prevent 'ghosting'
+* `calibration` (module). A simple script written to 'flush' all pixels every once in a while to prevent 'ghosting'
 
 ## Fetching data from a icalendar url
 * `url = "https://some-website/some-calendar.ics"` This url is 'read', and passed on to the ics module for pasrsing the calendar.
