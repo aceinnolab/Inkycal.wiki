@@ -11,6 +11,8 @@ In a few sentences, this is what actually happens in the script;
 ## Attention: 
 **The following breakdown and explanations are based on v1.1. The latest version of this script is v1.3. Some things have changed but more than 90% of the initial script is as it was before. Therefore, not everything below might be up to date.**
 
+A short description of the code and functions are now provided in the main script (v1.3), before each function.
+
 ## Breakdown of libraries
 * `epd7in5b` waveshare's library for driving the E-Paper Display
 * `PIL` (Pillow, a Python imaging library) is used to create the picture to be displayed.
