@@ -1,0 +1,27 @@
+# FAQ
+Sometimes, things don't go the way you want them to. If you are having issues with the Software or the E-Paper display, there are a few things you should try first to help you debug the issue you are having.
+
+## Software issues
+### Errors
+If you're getting this Error:
+```
+Traceback (most recent call last):
+File "stable.py", line 38, in <module>
+c = Calendar(urlopen(url).read().decode('UTF-8'))
+```
+* In 90% of the cases, the Error is caused by an incorrect url. To exclude that this is the case, copy the iCal url from the settings.py file and past it in a iCal-validator, such as the one provided here:
+[iCal Validator](https://icalendar.org/validator.html)
+
+* Sometimes, it's possible that the server of your iCalendar (e.g. Yahoo Calendar) is down. This happens quite often for long times with yahoo -> use Google Calendar. Google Calendar has proven to be quite reliable, even in the long-term.
+
+### Nothing is displayed (correctly)
+If the software is actually running correctly (use `python3.5 /home/pi/E-Paper-Master/Calendar/stable.py` to test the programm), but nothing is displayed, the issue usually lies with the following:
+
+* Check if SPI (Serial Port interface) is enabled. Instructions on that are in the README file of this repo.
+
+* Check your connections to see if there are loose cables. The ribbon/flex cables waveshare provides with the kit have to be plugged in in a certain way (metal ends of the cables should face upwards to the connector).
+
+* You have used waveshare's files and methods to set up the hardware and switched to this software later on. There are a few incompatibilities with waveshare's code and my code including software versions, python2/3 support). If you were using this, please use a fresh install of Raspbian and use the simple single-line installer (instructions in the README page).
+
+* Wait. Due to the nature of E-Paper displays, they neeed to be 'flushed' with pixels of the same colour on the entire screen to prevent 'ghosting', an effect where you see parts of the older image along with the new image. To prevent this, at given times (see the main program file; stable.py in the Calendar folder), the E-Paper fill do a 'calibration', where the screen will show black, white and, if available, a red colour. This is nothing special and is required to keep the colours nice and bright. The calibration takes about 20 mins on the Black, White and Red Display and a few minutes on the Black and White display.
+
