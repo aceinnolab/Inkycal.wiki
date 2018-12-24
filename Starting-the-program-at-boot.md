@@ -13,7 +13,9 @@ After installing via `sudo apt-get install supervisor`, a .conf file needs to be
 * `[program:E-Paper]`
 * `command = sudo /usr/bin/python3.5 /home/pi/E-Paper-Master/Calendar/stable.py`
 * `stdout_logfile = /home/pi/E-Paper-Master/E-Paper.log`
+* `stdout_logfile_maxbytes = 1MB`
 * `stderr_logfile = /home/pi/E-Paper-Master/E-Paper-err.log`
+* `stderr_logfile_maxbytes = 1MB`
 
 In simple words, it starts the main script (stable.py) with python3.5, logs output in the file `E-Paper.log` inside the E-Paper-Master folder. Any errors are also logged in the file `E-Paper-err.log` in the same folder as the other log file.
 
