@@ -77,7 +77,7 @@ def main():
 As the E-Paper software should continously, a While-loop is created. To make things a bit more simple, the time and hour are given simpler names. The next part contains the code that is run exactly one time (at every full hour). The script first checks if it's time for a calibration or not. By default, the timings for calibration are at midnight, midday and 6 pm. Next, the current date and time are printed on the console. These help with debugging (the time) or finding out when the script encountered an error.
 
 
-## Creating the template
+## Creating the Calendar template
 ```
 
             """Create a blank page"""
@@ -108,7 +108,32 @@ As the E-Paper software should continously, a While-loop is created. To make thi
             #print(cal) #-uncomment for debugging with incorrect dates
 
 ```
+In this section, a white picture is generated with the size of the display, generating the background. On this layer, the large icon containing the month number and name is pasted. After drawing the separator (3 lines), the weekday names are pasted. There is a 'if' condition here which allows choosing the correct order of weekday. For example, setting the week_starts_on to Sunday in the settings.py file will write Sunday on the first place, then Monday and so on. By choosing Monday, Monday is shown on the first position, then Tuesday and so on. Using the calendar library, a template of the numbers from the current month is generated. It'll be used later.
 
+
+## Pasting the full month's template on the E-Paper
+```
+            for i in cal[0]:
+                draw(positions['a'+str(cal[0].index(i)+1)] ,im_open(dpath+str(i)+'.bmp'))
+            for i in cal[1]:
+                draw(positions['b'+str(cal[1].index(i)+1)] ,im_open(dpath+str(i)+'.bmp'))
+            for i in cal[2]:
+                draw(positions['c'+str(cal[2].index(i)+1)] ,im_open(dpath+str(i)+'.bmp'))
+            for i in cal[3]:
+                draw(positions['d'+str(cal[3].index(i)+1)] ,im_open(dpath+str(i)+'.bmp'))
+            for i in cal[4]:
+                draw(positions['e'+str(cal[4].index(i)+1)] ,im_open(dpath+str(i)+'.bmp'))
+            try:
+                for i in cal[5]:
+                    draw(positions['f'+str(cal[5].index(i)+1)] ,im_open(dpath+str(i)+'.bmp'))
+            except IndexError:
+                pass
+```
+This snippet is a bit more complex. It basically 'maps' the generated calendar from the previous snippet on given positions of the E-Paper. Since the calendar from the previous section uses a nested list, it's required to map all integers in each list to the correct positions. Since there are places on the Calendar without any numbers from the current month, the IndexError handling is used.
+
+As for the layout, the month uses a similar layout to a chess-board. A1 represent the top left position, B1, the one below that and so on. The icon_positions_locations.py file handles the positions of the chess-board. 
+
+Despite of all the operations in this snippet, it takes about 1 second to finish this task.
 
 
 * * * * * * * * * * * * * * * * * 
