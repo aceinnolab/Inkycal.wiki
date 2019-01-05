@@ -136,6 +136,91 @@ As for the layout, the month uses a similar layout to a chess-board. A1 represen
 Despite of all the operations in this snippet, it takes about 1 second to finish this task.
 
 
+## Text-writing function
+```
+            def write_text(a,b, text, c,d):#a,b box-size  #c,d box position
+                w, h = font.getsize(text)
+                if (w, h) > (a, b):
+                    raise ValueError('Sorry, your text is too big for the box')
+                else:
+                    x = int((a / 2) - (w / 2))
+                    y = int((b / 2) - (h / 2))
+                    space = Image.new('1', (a,b), color=255)
+                    ImageDraw.Draw(space).text((x, y), text,  fill=0 ,font=font)
+                    image.paste(space.rotate(270,  expand=1), (c,d))
+```
+The above section defines a function to write text on the display without too many lines of code. What it does is create a box with given dimensions, add text in the box, rotate it by 270° and paste the box at a given position. What's more, it also centres the text in the box and also gives a warning if the text is too large for the box. Here is an example on how to use this function:
+`write_text(100,35, 'sample text', 570, 334)`
+* 100 is the box width, 35 is the box height. These are seperated by a comma.
+* the 'sample text' can be anything that is a string (text) you wish to display.
+* 570 means that the bottom left corner of the box is placed 570 pixels above the bottom (x-coordinate). 334 represents the distance of the bottom left corner of the box from the left edge of the display. As for finding out the correct positions, take a look at the ['Display Layout and Bitmaps''](https://github.com/aceisace/E-Paper-Calendar-with-iCal-sync-and-live-weather/wiki/Display-Layout-and-Bitmaps) page.
+
+
+## Openweathermap API (all weather related data)
+```
+            """ Handling Openweathermap API"""
+            print("Preparing to fetch data from openweathermap API")
+            owm = pyowm.OWM(api_key)
+            if owm.is_API_online() is True: #test server connection
+                observation = owm.weather_at_place(location)
+                print("Fetching weather data...")
+                weather = observation.get_weather()
+                weathericon = weather.get_weather_icon_name()
+
+                Temperature = str(int(weather.get_temperature(unit='celsius')['temp']))
+                Humidity = str(weather.get_humidity())
+                print('temperature: '+Temperature +' Â°C')
+                print('humidity: '+Humidity+'%')
+                print('fetched icon code: '+weathericon)
+                print('equivalent to icon: '+weathericons[weathericon]+'\n')
+                windspeed= str(int(weather.get_wind()['speed']))
+                sunrisetime = str(datetime.fromtimestamp(int(weather.get_sunrise_time(timeformat='unix'))).strftime('%H:%M'))
+                sunsettime = str(datetime.fromtimestamp(int(weather.get_sunset_time(timeformat='unix'))).strftime('%H:%M'))
+                cloudstatus = str(weather.get_clouds())
+                weather_description = (str(weather.get_status()))
+                print('Current wind speed: '+windspeed+ 'km/h')
+                print('The sunrise today took take place place at: '+sunrisetime)
+                print('The sunset today will take place place at: '+sunsettime)
+                print('The current Cloud condition is: ' + cloudstatus + '%')
+                print('Weather: '+ weather_description)
+
+                """Drawing the fetched weather icon"""
+                draw(wiconplace, im_open(wpath+weathericons[weathericon] + '.bmp'))
+
+                """Drawing the fetched temperature"""
+                draw(tempplace, tempicon)
+                write_text(50,35, Temperature + " Â°C", 605, 334)
+
+                """Drawing the fetched humidity"""
+                draw(humplace, humicon)
+                write_text(50,35, Humidity + " %", 570, 334)
+
+                """Drawing the fetched sunrise time"""
+                draw(sunriseplace, sunriseicon)
+                write_text(50,35, sunrisetime, 605, 250)
+
+                """Drawing the fetched sunset time"""
+                draw(sunsetplace, sunseticon)
+                write_text(50,35, sunsettime, 570, 250)
+
+                """Drawing the fetched wind speed"""
+                draw(windiconspace, windicon)
+                write_text(75, 35, windspeed+" km/h", 605,135)
+
+                """Write a short weather description"""
+                write_text(100,35, weather_description, 570, 100)
+
+            else:
+                draw(wiconplace, no_response)
+                pass
+```
+Weather data is fetched by using your API key, city name and country code to access the servers from openweathermap. The response contains a lot of information. The parsing of the information is handled by the pyowm library. Specific weather data is further parsed in a way which can be displayed easily on the E-Paper Calendar. For example, when parsing the temperature, there is a min., current, and max. value. Since only the current temp is of interest, this one is filtered. For now, the current temperature, humidity, sunrise- and sunset time, wind speed and a short weather description are displayed on the E-Paper. What's more is that a fitting weather icon is also displayed at the top left corner of the E-Paper. Using the function to write text from the above section, it becomes quite easy to display all the data on the screen. 
+
+Since for 'free' users of Openweathermap API, the availability of the servers is somewhere around 95%, it means that there are times where fetching data will fail, leading to the termination of the loop. As it's quite troublesome having to start the script each time a server is down, the script performs a small check to see if the servers are up. If not, it skips all parts and simply displays an icon of a cloud with a question mark at the top left corner. That way, the loop can continue even if the servers are down. Hooray!
+
+
+
+
 * * * * * * * * * * * * * * * * * 
 Sorry, this page is still not finished yet. Please come back later.
 * * * * * * * * * *
