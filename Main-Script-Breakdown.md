@@ -218,14 +218,115 @@ Weather data is fetched by using your API key, city name and country code to acc
 
 Since for 'free' users of Openweathermap API, the availability of the servers is somewhere around 95%, it means that there are times where fetching data will fail, leading to the termination of the loop. As it's quite troublesome having to start the script each time a server is down, the script performs a small check to see if the servers are up. If not, it skips all parts and simply displays an icon of a cloud with a question mark at the top left corner. That way, the loop can continue even if the servers are down. Hooray!
 
+## Filtering the current month's events
+```
+            """Filter this months events from your iCalendar/s"""
+            print('Fetching this months events from your calendar')
+            events_this_month = []
+            events_today = []
+
+            for icalendars in ical_urls:
+                ical = Calendar(urlopen(icalendars).read().decode())
+                for events in ical.events:
+                    if(time.now().strftime('%-m %Y') == (events.begin).format('M YYYY')): 
+                        events_this_month.append(int((events.begin).format('D')))
+                        if time.day == int((events.begin).format('D')):
+                            if events.begin.format('HH '+'mm') == "00 00": #full day events
+                                events_today.append('today: '+events.name)
+                            else:
+                                events_today.append(events.name+' at '+events.begin.format('HH '+'mm'))
+
+            events = len(events_today)
+            if events == 0:
+                print('no events today')
+            elif events == 1:
+                print(events_today[0])
+            elif events == 2:
+                print(events_today[0])
+                print('+ 1 event')
+            else:
+                print(events_today[0])
+                print('+',events -1, 'events')
+```
+The above snippet takes the events from your iCalendar, filters the events from the current month (and year) and adds them to a list named 'events_this_month'. This list then contains the integers on days you have events. For exmaple, the list may look like this: [3,14,28], indicating you have events in these days of the current month. You may have noticed that there is also another list, the 'events_today' list. As the name suggests, it contains events you have today, but in contrast to the previous list also contains the name and time of the event. As there are also full-day events which run from midnight to midnight, the starting time is irrelevant. For such events, the starting time is not saved in the list, but rather a special formatting is saved. In this case, full day-events will be saved in the list as: 'today: New Year's Eve'. The last section handles multiple events within the same day. As the space on the display is rather limited, explicitly writing all events from today will make it look a bit messy. The solution to this is to display only the first event. For any others, a plus sign will indicate how many events you have today. For example, you have three events today. Event1, Event2 and Event3. This is formatted to: Event1 + 2 more events. Currrently, this feature is not yet implemented (just not shown on the display), but the snippet for this task is ready.
+
+## Adding event 'circles' on the E-Paper.
+```
+            """Draw circles on any days which include an Event"""
+            for x in events_this_month:
+                if x in cal[0]:
+                    draw(positions['a'+str(cal[0].index(x)+1)] ,eventicon)
+                if x in cal[1]:
+                    draw(positions['b'+str(cal[1].index(x)+1)] ,eventicon)
+                if x in cal[2]:
+                    draw(positions['c'+str(cal[2].index(x)+1)] ,eventicon)
+                if x in cal[3]:
+                    draw(positions['d'+str(cal[3].index(x)+1)] ,eventicon)
+                if x in cal[4]:
+                    draw(positions['e'+str(cal[4].index(x)+1)] ,eventicon)
+                try:
+                    if x in cal[5]:
+                        draw(positions['f'+str(cal[5].index(x)+1)] ,eventicon)
+                except IndexError:
+                    pass
+```
+With the list (events_this_month) created, it's time to display the events on the correct positions. The procedure for handling this task is no different from the 'Pasting the full month's template on the E-Paper' section. In short, the mapping from the chess-board-like layout is used to draw circles on days you have events.
 
 
+## Adding current day 'square' icon on the current day of the month
+```
+            """Draw a square with round corners on today's date"""
+            today = time.day
+            if today in cal[0]:
+                draw(positions['a'+str(cal[0].index(today)+1)] ,dateicon)
+            if today in cal[1]:
+                draw(positions['b'+str(cal[1].index(today)+1)] ,dateicon)
+            if today in cal[2]:
+                draw(positions['c'+str(cal[2].index(today)+1)] ,dateicon)
+            if today in cal[3]:
+                draw(positions['d'+str(cal[3].index(today)+1)] ,dateicon)
+            if today in cal[4]:
+                draw(positions['e'+str(cal[4].index(today)+1)] ,dateicon)
+            try:
+                if today in cal[5]:
+                    draw(positions['f'+str(cal[5].index(today)+1)] ,dateicon)
+            except IndexError:
+                    pass
+```
+Similarly to the snippet in the previous section, this section handles drawing a square (with round corner) on the current day of month. As usual, the chess-board mapping is used to draw the square at the correct position.
 
-* * * * * * * * * * * * * * * * * 
-Sorry, this page is still not finished yet. Please come back later.
-* * * * * * * * * *
+## Displaying the picture on the E-Paper
+```
+            print('\n'+'initialising E-Paper Display')
+            epd.init()
+            sleep(5)
+            print('Converting image to data and sending it to the display...'+'\n')
+            epd.display_frame(epd.get_frame_buffer(image))
+
+            # delete the list so deleted events can be removed from the list
+            del events_this_month[:]
+            del events_today[:]
+            print('data sent successfully'+'\n')
+            print('letting the display sleep until the next hour')
+            epd.sleep()
+```
+E-Papers work slightly different from standard LCDs due to the different nature of displaying a picture. They are only 'powered on' when the picture needs to be updated. It's therefore required to initialise (wake the E-Paper up) each time the E-Paper needs updating and putting it to sleep when the picture has been updated. After the initialisation, the picture created, existing only in memory until now, is converted to a buffer. With a resolution of 640x384px, it equals to roughly 250k individual pixels. As this is quite a large number and a CPU demanding task, it takes a relatively long time (around 20-30s) to convert all the data. After creating the buffer, the buffer is sent to the E-Paper display via the SPI from the Raspberry Pi. Once again, as the speed of transfer from the SPI is also limited on the Rapsberry Pi, it also takes around 10s to send the entire buffer to the E-Paper. After receiving the buffer, the E-Paper then updated the screen after flashing a few times. On the black-and-white E-Paper it takes around 5 seconds while the 3-colour E-Paper takes around 25 seconds.
+
+In this step, the lists including the events are also emptied. The reason is that if they would not be deleted, the same events would be added in the next loop, leading to incorrect number of events. What's more is the fact that events from your iCal can't only be added, they can also be deleted. Let's say you deleted an event from your iCalendar. If the list is not emptied, that event will also show up on the next update, which would not be desired.
+
+
+## Preparing for the next screen-update
+```
+            for i in range(1):
+                nexthour = ((60 - int(time.strftime("%-M")))*60) - (int(time.strftime("%-S")))
+                sleep(nexthour)
+
+if __name__ == '__main__':
+    main()
+```
+After updating the E-Paper and putting the screen back to sleep, the script waits until the next full hour. The way the script finds out when to update is by calculating the seconds until the next full hour and 'sleeping' until then. Then, the loop is repeated.
 
 
 That's all there is. Thanks for reading until the very end :)
 
-Unfortunately, I'm by no means an expert in Python. If you have any suggestions or improvement ideas, please try them out first (to confirm they work) and lastly send the suggestion (via issues for now). Thanks for contributing.
+Unfortunately, I'm by no means an expert in Python. If you have any suggestions or improvement ideas, please try them out first (to confirm they work) and lastly send the suggestion via PR (Pull Requests) or by opening an issue. Thanks for contributing.
