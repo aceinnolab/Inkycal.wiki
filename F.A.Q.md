@@ -1,9 +1,7 @@
 # FAQ
 Sometimes, things don't go the way you want them to. If you are having issues with the Software or the E-Paper display, there are a few things you should try first to help you debug the issue you are having.
 
-## Software issues
-### Errors
-If you're getting this Error:
+## Calendar Errors
 ```
 Traceback (most recent call last):
 File "stable.py", line 38, in <module>
@@ -14,7 +12,9 @@ c = Calendar(urlopen(url).read().decode('UTF-8'))
 
 * Sometimes, it's possible that the server of your iCalendar (e.g. Yahoo Calendar) is down. This happens quite often for long times with yahoo -> use Google Calendar. Google Calendar has proven to be quite reliable, even in the long-term.
 
-### Nothing is displayed (correctly)
+* If you are using email-reminders on your iCalendar, please disable them first, then export your iCal as a file, create a new iCalendar and import the file again, using the new iCal URL. Currently, E-mail reminders cause issues with the ics module used by the main file.
+
+## Nothing is displayed (correctly)
 If the software is actually running correctly (use `python3.5 /home/pi/E-Paper-Master/Calendar/stable.py` to test the programm), but nothing is displayed, the issue usually lies with the following:
 
 * Check if SPI (Serial Port interface) is enabled. Instructions on that are in the README file of this repo.
