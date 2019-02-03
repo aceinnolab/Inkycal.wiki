@@ -1,3 +1,6 @@
+# Attention: outdated since v1.5
+
+
 # Custom icons
 You may wish to change the icons displayed on the E-Paper Display as you see fit (maybe by adding a support for different languages?). The first step is actually creating the icon. To successfully use that icon though, it has to be converted so that it's displayed correctly on the E-Paper display.
 
