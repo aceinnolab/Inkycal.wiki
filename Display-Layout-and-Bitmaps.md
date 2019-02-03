@@ -1,3 +1,4 @@
+# Attention: Outdated since v1.5
 # Display Layout
 The Display is split similarly to sections of a chess-board. 
 * The upper section (above the 3 red lines) of the E-Paper is used to display the current date, a weather icon, the temperature and humidity. 
