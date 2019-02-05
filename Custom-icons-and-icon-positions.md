@@ -29,3 +29,7 @@ Select additional options when saving and choose '16-bit R5 G6 B5'. Then save th
 
 After that, copy the .BMP file to the Raspberry and replace it with the existing icon. The programm will now use the new icon.
 
+# Changing the Icon position
+You can also choose different positions to display images. A lot of the icon-positions are stored in the 'icon_position_location.py' file, but for some icons, the position is declared in the main (E-Paper.py) file. The icon position contains an x- and a y-coordinate. The co-ordinates can be found in the Gravit-file when you place the icon on the position you want it to be. For example, in the image below, the icon position is 165, 225, whilst the icon size is 54x63 pixels. The image position is added in the E-Paper software as a tuple, like this: (165, 225). By changing the 2 values, you can assign the image any position on the display.
+
+<img src="https://github.com/aceisace/E-Paper-Calendar-with-iCal-sync-and-live-weather/blob/master/Gallery/gravit-positions.jpg" width="900">
