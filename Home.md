@@ -5,12 +5,12 @@ Have you ever come across the amazon kindle or other e-book readers? These displ
 Apart from driving the E-Paper, the programm does the following things:
 1. Display a full layout of the current month. 
 2. Automatically syncronise events from your online calendar (google, yahoo etc.) as 'red circles' to the calendar
-3. Automatically update the weekday as the week progresses
-4. Fetch live weather data from openweathermap and display a beatiful icon for each weather condition
-5. Fetch the current humidity and temperature form openweathermap and display them on the Calendar.
-6. A few more features are in testing, so you can expect some great updates.
+3. Display your upcoming events below the monthly calendar
+4. Automatically update the weekday as the week progresses
+5. Fetch live weather data from openweathermap and display a beatiful icon for each weather condition
+6. Fetch the current humidity,temperature, wind speed, weather description, sunrise- and sunset-time from openweathermap and display them on the Calendar.
 
 ## Why a Raspberry Pi Zero W?
-Well, that is simple. The Raspberry Pi Zero W does pack a punch for it's size, doesn't break the bank and has built.in wifi. While an Arduino could just about handle these features, it lacks the ability to create some beautiful pictures that will be displayed in the calendar.
+Well, that's simple. The Raspberry Pi Zero W does pack a punch for it's size, doesn't break the bank and has built.in wifi. While an Arduino could just about handle these features, it lacks the ability to create some beautiful pictures that will be displayed in the calendar.
 
 
