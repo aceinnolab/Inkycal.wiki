@@ -28,3 +28,10 @@ If the software is actually running correctly (use `python3.5 /home/pi/E-Paper-M
 Sometimes, it's possible that the openweathermap API servers have invalid SSL certificates or throw some errors. When the issue lies with the SSL certificate, the script will fail until the SSL certificate is fixed. In this case, try rebooting the Raspberry Pi or restarting the script after some while. 
 The issue with the invalid SSL certificate will be fixed in the next release, so the script can continue even without a valid SSL certificate.
 
+## I want to disable the auto-start feature for the software
+If you are developing the software, it's not so ideal if the auto-start script (supervisor) is running. There might be more reasons as to why to you don't want to run the software at boot. In that case, below are a few commands to help you get started:
+`sudo service supervisor stop E-Paper` -> temporary stop the software from running. On your next boot, it will start again.
+`sudo service supervisor start E-Paper` -> start the software now if you've temporarily stopped it.
+`sudo service supervisor reload E-Paper` -> any changes made to the software will not be implemented (except after rebooting) until this command is run
+`sudo service supervisor disable E-Paper` -> permanently disable the software from running (even after rebooting)
+`sudo service supervisor enable E-Paper` -> permanently set the software to start at boot. This is the default option.
