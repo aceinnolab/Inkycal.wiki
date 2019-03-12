@@ -30,8 +30,9 @@ The issue with the invalid SSL certificate will be fixed in the next release, so
 
 ## I want to disable the auto-start feature for the software
 If you are developing the software, it's not so ideal if the auto-start script (supervisor) is running. There might be more reasons as to why to you don't want to run the software at boot. In that case, below are a few commands to help you get started:
-`sudo service supervisor stop E-Paper` -> temporary stop the software from running. On your next boot, it will start again.
-`sudo service supervisor start E-Paper` -> start the software now if you've temporarily stopped it.
+`sudo service supervisor stop E-Paper` -> stop the software from running. On your next boot, it will start again.
+`sudo service supervisor start E-Paper` -> start the software now if you've stopped it.
 `sudo service supervisor reload E-Paper` -> any changes made to the software will not be implemented (except after rebooting) until this command is run
-`sudo service supervisor disable E-Paper` -> permanently disable the software from running (even after rebooting)
-`sudo service supervisor enable E-Paper` -> permanently set the software to start at boot. This is the default option.
+
+## My Openweathermap API key isn't working
+If you've just recently created an API key, it will take some time before it is activated. Until then, using the non-activated key will not allow you to fetch weather data. This will lead to errors in the E-Paper.py file (main script). If that is the case, please wait for at least a few hours before retrying.
