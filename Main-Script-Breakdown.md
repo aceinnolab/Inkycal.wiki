@@ -1,3 +1,6 @@
+# This file will be updated soon.
+
+
 # Summary first
 In a few sentences, this is what actually happens in the script;
 1) On start of the script, a calendar template of the current month is created.
