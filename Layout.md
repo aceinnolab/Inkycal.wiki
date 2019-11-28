@@ -54,3 +54,7 @@ As the height and y-axis position has been set, all that is left is the section 
 """Create 3 sections of the display, based on percentage"""
 top_section_width = middle_section_width = bottom_section_width = display_width
 ```
+
+Once everything is set, this is how our layout of sections looks like:
+
+<img src="https://github.com/aceisace/Inky-Calendar/blob/dev/Gallery/wiki/layout.png" width=384>
