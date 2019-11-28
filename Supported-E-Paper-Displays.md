@@ -5,3 +5,5 @@
 4) Good-Display 7.5" E-Paper 3-Colour (black, white and red) display
 5) Good-Display 7.5" E-Paper 3-Colour (black, white and yellow) display
 6) Good-Display 7.5" E-Paper 2-Colour (black and white) display
+7) Good-Display 7.5" E-Paper 3-Colour (black, white and yellow) display with **higher** resolution
+8) Good-Display 7.5" E-Paper 2-Colour (black and white) display with **higher** resolution
