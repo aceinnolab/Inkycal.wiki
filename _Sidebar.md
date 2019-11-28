@@ -7,6 +7,7 @@
 ### Configuration
 * [Settings file]()
 * [Configuration file]()
+* [Layout]()
 ### Functions
 * [Explanation of functions]()
 ### Custom modules
