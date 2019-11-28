@@ -4,3 +4,10 @@
 * [Agenda Module]()
 * [RSS Module]()
 * [iCalendar Module]()
+### Configuration
+* [Settings file]()
+* [Configuration file]()
+### Functions
+* [Explanation of functions]()
+### Custom modules
+* [Writing your own module]()
