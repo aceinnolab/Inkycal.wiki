@@ -6,7 +6,7 @@
 * [iCalendar Module]()
 ### Configuration
 * [Settings file]()
-* [Configuration file]()
+* [Configuration file](https://github.com/aceisace/Inky-Calendar/wiki/Configuration)
 * [Layout]()
 ### Functions
 * [Explanation of functions]()
