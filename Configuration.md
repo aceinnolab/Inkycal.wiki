@@ -7,7 +7,7 @@ The configuration file contains as the name suggests, some configuration options
 
 ### Colours
 There are two main colours used to create the image. The first one is the background colour, which defaults to white. The next one is the text-colour, which sets the colour for the text. You can change these to either black, red or white.
-```
+```python
 """Set the image background colour and text colour"""
 background_colour = 'white'
 text_colour = 'black'
@@ -36,7 +36,7 @@ bottom_section_offset = display_height - bottom_section_height
 ### Paths 
 The Inky-Calendar software needs to know the path of the Inky-Calendar software for several purposes. For this reason, a variable named 'path' is used to store the path of the Inky-Calendar software:
 
-```
+```python
 """Get the relative path of the Inky-Calendar folder"""
 path = os.path.dirname(os.path.abspath(__file__)).replace("\\", "/")
 if path != "" and path[-1] != "/":
@@ -49,7 +49,7 @@ while not path.endswith('/Inky-Calendar/'):
 
 After each module has generated an image, it is then stored in the image path. The image path is the 'images' folder within the Inky-Calendar folder:
 
-```
+```python
 """Select path for saving temporary image files"""
 image_path = path + 'images/'
 ```
@@ -59,7 +59,7 @@ image_path = path + 'images/'
 To write text, fonts are required. These fonts are stored in the 'font' folder within the Inky-Calendar directory. To make it easier dealing with the font folder path, the 'fontpath' stores the path to the fonts. There are 3 main types of fonts that the Inky-Calendar software deals with; a font for 'non-japanese-chinese-korean' languages, a font for 
 japanese-chinese-korean languages and lastly a font for weather icons:
 
-```
+```python
 """Fonts handling"""
 fontpath = path+'fonts/'
 NotoSansCJK = fontpath+'NotoSansCJK/NotoSansCJKsc-'
@@ -85,7 +85,7 @@ w_font = ImageFont.truetype(weatherfont, 10)
 ### Image
 As the image parameters are now set, we can finally create the image. We are creating an RGB (red-green-blue) image (without transparency) with a width of the display-width and height of the display-height. For the colour of the image, we are choosing the background-colour from above, which in this case is white.
 
-```
+```python
 """Create image with given parameters"""
 image = Image.new('RGB', (display_width, display_height), background_colour)
 ```
@@ -96,7 +96,7 @@ There are several custom made options for several purposes. Let's cover them all
 ## Writing text
 The following function allows adding text on the image. It has a few parameters which are required, but also contain some optional parameters for addtional actions:
 
-```
+```python
 def write_text(space_width, space_height, text, tuple, font=default, alignment='middle', autofit = False, fill_width = 1.0, fill_height = 0.8, text_colour = text_colour, rotation = None):
 ```
 
