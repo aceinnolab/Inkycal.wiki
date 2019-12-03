@@ -2,7 +2,7 @@
 * [Weather Module](https://github.com/aceisace/Inky-Calendar/wiki/Weather-module-(inkycal_weather))
 * [Calendar Module]()
 * [Agenda Module]()
-* [RSS Module]()
+* [RSS Module](https://github.com/aceisace/Inky-Calendar/wiki/RSS-module-(inkycal_rss))
 * [iCalendar Module]()
 ### Configuration
 * [Settings file]()
