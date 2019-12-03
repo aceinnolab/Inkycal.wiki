@@ -7,7 +7,7 @@
 ### Configuration
 * [Settings file]()
 * [Configuration file](https://github.com/aceisace/Inky-Calendar/wiki/Configuration)
-* [Layout]()
+* [Layout](https://github.com/aceisace/Inky-Calendar/wiki/Layout)
 ### Functions
 * [Explanation of functions]()
 ### Custom modules
