@@ -5,7 +5,7 @@ Since the Agenda module and the Calendar module both work with events, a seperat
 
 What's more is that the library used to parse events from an iCalendar (ics) does have some bugs. To make sure everything works as desired, some bug-fixes are applied on the spot to prevent problems. 
 
-## Initialising
+## Filtering events
 We start off with some timings. There are 3 main reference points used to filter events:
 
 ```python
