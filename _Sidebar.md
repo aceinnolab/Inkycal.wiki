@@ -1,6 +1,6 @@
 ### Documentation
 * [Weather Module](https://github.com/aceisace/Inky-Calendar/wiki/Weather-module-(inkycal_weather))
-* [Calendar Module]()
+* [Calendar Module](https://github.com/aceisace/Inky-Calendar/wiki/Calendar-module-(inkycal_calendar))
 * [Agenda Module]()
 * [RSS Module](https://github.com/aceisace/Inky-Calendar/wiki/RSS-module-(inkycal_rss))
 * [iCalendar Module](https://github.com/aceisace/Inky-Calendar/wiki/iCalendar-module-(inkycal_icalendar))
