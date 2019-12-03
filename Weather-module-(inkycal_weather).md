@@ -25,7 +25,7 @@ owm = pyowm.OWM(api_key, language=language) # Set up weather using the provided 
 print('Done')
 ```
 
-## Some constants
+## Setup
 ```python
 
 """Icon-code to unicode dictionary for weather-font"""
@@ -137,7 +137,7 @@ def red_temp(negative_temperature):
     colour = 'black'
   return colour
 ```
-The function red_temp is pretty handy in cold conditions. It changes the colour of the temperature to red if the temperature is negative. This will help you make the necessary preparations if there is ice.
+The function red_temp is pretty handy in cold conditions. It changes the colour of the temperature to red if the temperature is negative. This will help you make the necessary preparations in case there is ice.
 
 
 ```python
@@ -155,9 +155,11 @@ def to_hours(datetime_object, simple = False):
     else:
       converted_time = datetime_object.format('hh:mm')
   return str(converted_time)
+```
+Since the software supports 12-hour and 24-hour format, a function was required that could manage the conversion of the time to the correct hour format. Additionally, it also offers a 'simple' option, which will omit the minutes from a time object and replace them with (.00). For the 12-hour format, if the 'simple' option is activated, it omits the minutes and adds a 'am / pm ' sign after the hour.
 
 
-
+```python
 """Choose font optimised for the weather section"""
 fontsize = 8
 font = ImageFont.truetype(NotoSans+'.ttf', fontsize)
@@ -167,3 +169,6 @@ while font.getsize('hg')[1] <= (row_height * fill_height):
   fontsize += 1
   font = ImageFont.truetype(NotoSans+'.ttf', fontsize)
 ```
+The above snippet selects the NotoSans font and sets up the font with a fontsize of 8 (which is the smallest font readable on the E-Paper displays). Then, it keeps increasing the fontsize until it can utilise all of the specified height. AThe fill height is specified to ensure that letters don't touch each other from the top or bottom. In this case, the maximum fill height is 80% of the row height.
+
+## Main programm
