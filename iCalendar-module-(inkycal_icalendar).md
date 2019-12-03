@@ -1,4 +1,4 @@
-## iCalendar module
+# iCalendar module
 The iCalendar module does not generate any image, but it does generate a list of events which is used by other modules.
 
 Since the Agenda module and the Calendar module both work with events, a seperate module was created to manage events. Unfortunately, recurring events are still not supported so they will not show up on the display at all. Please keep this in mind so you don't miss any recurring events.
