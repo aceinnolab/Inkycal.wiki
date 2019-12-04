@@ -1,16 +1,19 @@
 # Settings file
 The settings file contains all personal details. After each install/update, these details have to be re-inserted. Simce there are quite a few settings, let's go over each one:
-ical_urls = ["https://calendar.google.com/calendar/ical/en.usa%23holiday%40group.v.calendar.google.com/public/basic.ics"]
-rss_feeds = ["http://feeds.bbci.co.uk/news/world/rss.xml#"]
-update_interval = "60"
-api_key = ""
-location = "Stuttgart, DE"
-week_starts_on = "Monday"
-calibration_hours = [0,12,18]
-display_type = "colour" #colour, black_and_white
-language = "en"
-units = "metric"
-hours = "24"
-top_section = "Weather"
-middle_section = "Calendar "#"Agenda"#"Calendar"
-bottom_section = "RSS"
+
+| Preference | Explanation |
+| ------ | ----------- |
+| `ical_urls` | **Default Value:** |
+| `rss_feeds` | **Default Value:** |
+| `update_interval` | **Default Value:** |
+| `api_key` | **Default Value:** |
+| `location` | **Default Value:** |
+| `week_starts_on` | **Default Value:** |
+| `calibration_hours` | **Default Value:** |
+| `display_type` | **Default Value:** |
+| `language` | **Default Value:** `"en"` (english) |
+| `units` | **Default Value:** `"metric"`. Use `imperial` to use imperial units |
+| `hours` | **Default Value:** `"24"`  |
+| `top_section` | **Default Value:** |
+| `middle_section` | **Default Value:** |
+| `bottom_section` | **Default Value:** |
