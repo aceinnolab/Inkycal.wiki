@@ -172,3 +172,58 @@ while font.getsize('hg')[1] <= (row_height * fill_height):
 The above snippet selects the NotoSans font and sets up the font with a fontsize of 8 (which is the smallest font readable on the E-Paper displays). Then, it keeps increasing the fontsize until it can utilise all of the specified height. AThe fill height is specified to ensure that letters don't touch each other from the top or bottom. In this case, the maximum fill height is 80% of the row height.
 
 ## Main programm
+
+* Weather setup:
+```python
+ """Connect to Openweathermap API and fetch weather data"""
+  if top_section == "Weather" and api_key != "" and owm.is_API_online() is True: # do some checks
+    try:
+      print('Weather module: Connectivity check passed, Generating image...', # print message
+        end = '')
+      current_weather_setup = owm.weather_at_place(location)                  # Set up weather for the given location
+      weather = current_weather_setup.get_weather()                           # Grab the weather details for the location
+
+      """Set-up and get weather forecast data"""                              
+      forecast = owm.three_hours_forecast(location)                           # Set up weather forecast for the location
+```
+
+* Timings and forecasts setup
+
+```python
+      """Round the hour to the nearest multiple of 3"""
+      now = arrow.now(tz=get_tz())        # Get the current time and timezone
+      if (now.hour % 3) != 0:
+        hour_gap = 3 - (now.hour % 3)
+      else:
+        hour_gap = 3                      # Find the hour gap until the next multiple of three
+
+      """Prepare timings for forecasts"""
+      fc1 = now.replace(hours = + hour_gap)        # Set up first forecast time (within 3 hours form now)
+      fc2 = now.replace(hours = + hour_gap + 3)    # Set up second forecast time (within 6 hours form now)
+      fc3 = now.replace(hours = + hour_gap + 6)    # Set up third forecast time (within 9 hours form now)
+      fc4 = now.replace(hours = + hour_gap + 9)    # Set up fourth forecast time (within 12 hours form now)
+
+      """Prepare forecast objects for the specified timings"""
+      forecast_fc1 = forecast.get_weather_at(fc1.datetime)     # Get weather details for forecast 1
+      forecast_fc2 = forecast.get_weather_at(fc2.datetime)     # Get weather details for forecast 2
+      forecast_fc3 = forecast.get_weather_at(fc3.datetime)     # Get weather details for forecast 3
+      forecast_fc4 = forecast.get_weather_at(fc4.datetime)     # Get weather details for forecast 4
+```
+
+* Getting forecast information
+
+```python
+      """Get the current temperature and forcasts temperatures"""
+      temperature_now = to_units(weather.get_temperature()['temp'])
+      temperature_fc1 = to_units(forecast_fc1.get_temperature()['temp'])
+      temperature_fc2 = to_units(forecast_fc2.get_temperature()['temp'])
+      temperature_fc3 = to_units(forecast_fc3.get_temperature()['temp'])
+      temperature_fc4 = to_units(forecast_fc4.get_temperature()['temp'])
+
+      """Get current and forecast weather icon names"""
+      weather_icon_now = weather.get_weather_icon_name()
+      weather_icon_fc1 = forecast_fc1.get_weather_icon_name()
+      weather_icon_fc2 = forecast_fc2.get_weather_icon_name()
+      weather_icon_fc3 = forecast_fc3.get_weather_icon_name()
+      weather_icon_fc4 = forecast_fc4.get_weather_icon_name()
+```
