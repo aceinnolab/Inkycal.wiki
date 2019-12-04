@@ -33,3 +33,17 @@ upcoming_events = [events for ical in calendars for events in ical.events
   beginning_of_month <= events.begin <= near_future]
 ```
 
+* Sorting events
+The filtered events are not yet ordered correctly (sorted by date of creation). To sort these, the following function is executed:
+
+```python
+"""Sort events according to their beginning date"""
+def sort_dates(event):
+  return event.begin                  # Find out when events begin
+upcoming_events.sort(key=sort_dates)  # Sort events by their starting date
+
+"""Multiday events are displayed incorrectly; fix that"""
+for events in upcoming_events:                      # Bugfix for ics library to fix duration of multi-day events.
+  if events.all_day and events.duration.days > 1:
+    events.end = events.end.replace(days=-2)
+```
