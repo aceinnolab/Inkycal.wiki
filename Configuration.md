@@ -110,5 +110,5 @@ Let's break things down. We are:
 * Pasting the image at the position (10,20) (you probably remember grid co-ordinates, which look like this: (x,y)).
 
 The text box will then be pasted 10 pixels right and 20 pixels down if you look at the top left corner of the image:
-<img src="https://github.com/aceisace/Inky-Calendar/blob/dev/Gallery/wiki/text%20box.png" width = 384>
+<img src="https://github.com/aceisace/Inky-Calendar/blob/master/Gallery/wiki/text%20box.png" width = 384>
 
