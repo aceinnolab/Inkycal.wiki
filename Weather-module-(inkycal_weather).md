@@ -1,7 +1,7 @@
 # Weather module (inkycal_weather)
 This is a documentation of the weather module. The weather module creates an image for the top section and contains weather details:
 
-<img src="https://github.com/aceisace/Inky-Calendar/blob/dev/Gallery/wiki/weather.png" width=500 >
+<img src="https://github.com/aceisace/Inky-Calendar/blob/master/Gallery/wiki/weather.png" width=500 >
 
 ## Adjusting preferences
 Some details of the weather module can be changed to suit personal preferences:
