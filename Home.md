@@ -47,8 +47,8 @@ This function is checks if the internet is available at the moment. It returns `
 
 As the Inky-Calendar software does not use a blank image every time, it is required to 'erase' the current image. Image having just one page of paper. If you want to re-use the paper, you'd have to erase what you wrote on it before. This function does the same. Please head to the section *writing your own module* for more information.
 Usage:
-section refers to either `top section` or `middle_section` or `bottom section`, whichever one you're using.
-`clear_image(middle_section)`
+section refers to either `'top section'` or `'middle_section'` or `'bottom section'`, whichever one you're using.
+`clear_image('middle_section')`
 will erase the current contents of the middle section.
 
 * `crop_image(input_image, section)`
@@ -56,7 +56,7 @@ will erase the current contents of the middle section.
 As the software starts off with an image having the same size as the display, a function was required to 'cut' the image into pieces (or in this case, sections). After you've finished adding content on the section you've been working with, this function will crop the image to the dimensions of the section. Please head to the section *writing your own module* for more information.
 
 Usage:
-section refers to either `top section` or `middle_section` or `bottom section`, whichever one you're using.
-`crop_image(image, top_section)`
+section refers to either `'top section'` or `'middle_section'` or `'bottom section'`, whichever one you're using.
+`crop_image(image, 'top_section')`
 
 Will crop the image to the size of the top-section. 
