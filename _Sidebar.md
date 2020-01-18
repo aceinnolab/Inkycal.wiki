@@ -11,4 +11,4 @@
 ### Functions
 * [Explanation of functions]()
 ### Custom modules
-* [Writing your own module]()
+* [Writing your own module](https://github.com/aceisace/Inky-Calendar/wiki/Writing-your-own-module)
