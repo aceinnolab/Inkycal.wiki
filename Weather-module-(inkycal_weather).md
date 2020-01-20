@@ -1,5 +1,5 @@
 # Weather module (inkycal_weather)
-This is a documentation of the weather module. The weather module creates an image for the top section and contains weather details:
+This is a documentation of the weather module. The weather module creates an image for the top section and contains weather details: Please note that you will need an openweathermap api-key to fetch live weather. Instructions on how to get your api-key are found below.
 
 <img src="https://github.com/aceisace/Inky-Calendar/blob/master/Gallery/wiki/weather.png" width=500 >
 
@@ -14,3 +14,15 @@ Some details of the weather module can be changed to suit personal preferences:
 | `show_wind_direction` | Shows the wind direction as letters (e.g. NE). **Default Value:**  `False`. Set to `True` to display the wind direction as **letters** |
 | `use_wind_direction_icon` | Uses an compass-like icon to visually show the wind angle. **Default Value:**  `False`. Set to `True` to use the wind direction icon |
 
+## Getting an openweathermap api-key
+
+To get live weather data, you need to add an openweathermap api-key in the settings file (or via the web-interface).
+
+To generate your own api_key, simply [register or sign in at openweathermap here](**https://home.openweathermap.org/users/sign_up**)
+<img src="https://github.com/aceisace/Inky-Calendar/blob/master/Gallery/wiki/openweathermap-login.png?raw=true" width="800">
+
+
+Next, navigate to the **[api-keys section](https://home.openweathermap.org/api_keys)**. Give your key a name and click on 'generate'.
+<img src="https://github.com/aceisace/Inky-Calendar/blob/master/Gallery/wiki/openweathermap-create-key.png?raw=true" width="800">
+
+Please note that a newly created api-key will take some time (usually a few hours) to activate before it can be used.
