@@ -22,6 +22,7 @@ c = Calendar(urlopen(url).read().decode('UTF-8'))
 * Sometimes, it's possible that the server of your iCalendar (e.g. Yahoo Calendar) is down. This happens quite often for long times with yahoo -> use Google Calendar. Google Calendar has proven to be quite reliable, even in the long-term.
 
 ## Nothing is displayed (correctly)
+
 If the software is actually running correctly (use `python3 /home/pi/Inky-Calendar/modules/inkycal.py` to test the programm), but nothing is displayed, the issue usually lies with the following:
 
 * Check if SPI (Serial Port interface) is enabled. Instructions on that are in the README file of this repo.
@@ -37,8 +38,11 @@ Sometimes, it's possible that the openweathermap API servers have invalid SSL ce
 
 ## I want to disable the auto-start feature for the software
 If you are developing the software, it's not so ideal if the auto-start script (supervisor) is running. There might be more reasons as to why to you don't want to run the software at boot. In that case, below are a few commands to help you get started:
+
 `sudo service supervisor stop Inky-Calendar` -> stop the software from running. On your next boot, it will start again.
+
 `sudo service supervisor start Inky-Calendar` -> start the software now if you've stopped it.
+
 `sudo service supervisor reload Inky-Calendar` -> any changes made to the software will not be implemented (except after rebooting) or after this command is run.
 
 ## My Openweathermap API key isn't working
