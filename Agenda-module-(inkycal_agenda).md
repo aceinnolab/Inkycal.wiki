@@ -12,3 +12,7 @@ Below are the customisations which can be done on the Agenda module.
 | `show_events` | displays the events on the E-Paper display. **Default Value:**  `True`. Set to `False` to hide events |
 | `print_events` | prints all filtered events from your iCalendar/s. **Default Value:**  `False`. Set to `True` to print all filtered events |
 | `all_day_str`  | Choose a word in your language to be used in place of 'All day'. **Default Value:**  `'All day'`. Set to any other string to change the word for 'All day' |
+
+
+## Adding birthdays to your Google Calendar
+If you want to import birthdays from your contacts to your google Calendar, please follow these instructions: [Adding Birthdays to an iCalendar](https://github.com/aceisace/Inky-Calendar/wiki/Adding-Birthdays-to-an-iCalendar)
