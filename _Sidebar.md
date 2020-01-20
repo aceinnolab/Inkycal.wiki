@@ -6,7 +6,5 @@
 ### Configuration
 * [Settings file](https://github.com/aceisace/Inky-Calendar/wiki/Settings-file)
 * [Layout](https://github.com/aceisace/Inky-Calendar/wiki/Layout)
-### Functions
-* [Explanation of functions]()
-### Custom modules
+### Custom modules (developer documentation)
 * [Writing your own module](https://github.com/aceisace/Inky-Calendar/wiki/Writing-your-own-module)
