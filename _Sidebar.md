@@ -5,7 +5,6 @@
 * [RSS Module](https://github.com/aceisace/Inky-Calendar/wiki/RSS-module-(inkycal_rss))
 ### Configuration
 * [Settings file](https://github.com/aceisace/Inky-Calendar/wiki/Settings-file)
-* [Configuration file](https://github.com/aceisace/Inky-Calendar/wiki/Configuration)
 * [Layout](https://github.com/aceisace/Inky-Calendar/wiki/Layout)
 ### Functions
 * [Explanation of functions]()
