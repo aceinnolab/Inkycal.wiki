@@ -1,6 +1,6 @@
 # F.A.Q (Frequently asked questions)
 
-## Supported displays
+## Is my E-Paper display supported?
 Although this software was written specifically for the 7.5" E-Paper (640x384) display from waveshare/gooddisplay, support for more E-Paper displays has been added. At the moment, the following E-Papers are supported:
 * 4.2" E-Paper black-white
 * 4.2" E-Paper black-white-red/yellow
@@ -11,52 +11,35 @@ Although this software was written specifically for the 7.5" E-Paper (640x384) d
 * 7.5" E-Paper black-white (800x400px)
 * 7.5" E-Paper black-white-red/yellow (800x400px)
 
-## Main functions and usage examples
-The following functions have been written especially for the E-Paper display to make it easier to do certain things, which otherwise would be too complex.
+## Calendar Errors
+```
+Traceback (most recent call last):
+c = Calendar(urlopen(url).read().decode('UTF-8'))
+```
+* In 90% of the cases, the Error is caused by an incorrect url. To exclude that this is the case, copy the iCal url from the settings.py file and past it in a iCal-validator, such as the one provided here:
+[iCal Validator](https://icalendar.org/validator.html)
 
-* `get_tz()`
+* Sometimes, it's possible that the server of your iCalendar (e.g. Yahoo Calendar) is down. This happens quite often for long times with yahoo -> use Google Calendar. Google Calendar has proven to be quite reliable, even in the long-term.
 
-This function grabs the timezone set by raspi-config (system timezone). This is useful if you're tinkering with any date/time related applications e.g. iCalendar or a normal monthly calendar.
+## Nothing is displayed (correctly)
+If the software is actually running correctly (use `python3 /home/pi/Inky-Calendar/modules/inkycal.py` to test the programm), but nothing is displayed, the issue usually lies with the following:
 
-Example:
-Current time: `arrow.now()`
-Current time with timezone: `arrow.now(tz = get_tz())`
+* Check if SPI (Serial Port interface) is enabled. Instructions on that are in the README file of this repo.
 
-* `write_text(parameters)`
+* Check your connections to see if there are loose cables. The ribbon/flex cables waveshare provides with the kit have to be plugged in in a certain way (metal ends of the cables should face upwards to the connector).
 
-As the name suggests, this function allows writing text on the Image. While this function does look complicated, it's normal usage is not at all complicated. Let's take a look at the full function:
+* You have used waveshare's files and methods to set up the hardware and switched to this software later on. There are a few incompatibilities with waveshare's code and my code including software versions, python2/3 support). If you were using this, please use a fresh install of Raspbian and use the simple single-line installer (instructions in the README page).
 
-`def write_text(space_width, space_height, text, tuple, font=default, alignment='middle', autofit = False, fill_width = 1.0, fill_height = 0.8, colour = text_colour, rotation = None)`
+* Wait. Due to the nature of E-Paper displays, they neeed to be 'flushed' with pixels of the same colour on the entire screen to prevent 'ghosting', an effect where you see parts of the older image along with the new image. To prevent this, at given times the E-Paper will do a 'calibration', where the screen will show black, white and, if available, red/yellow colour. This is nothing special and is required to keep the colours nice and bright. The calibration takes about 20 mins on the Black, White and Red Display and a few minutes on the Black and White display.
 
-To make it simpler to understand, let's omit the optional stuff:
+## The script is not running anymore without changing anything
+Sometimes, it's possible that the openweathermap API servers have invalid SSL certificates or throw some errors. When the issue lies with the SSL certificate, the script will fail until the SSL certificate is fixed. In this case, try rebooting the Raspberry Pi or restarting the script after some while. 
 
-`def write_text(space_width, space_height, text, tuple)`
+## I want to disable the auto-start feature for the software
+If you are developing the software, it's not so ideal if the auto-start script (supervisor) is running. There might be more reasons as to why to you don't want to run the software at boot. In that case, below are a few commands to help you get started:
+`sudo service supervisor stop Inky-Calendar` -> stop the software from running. On your next boot, it will start again.
+`sudo service supervisor start Inky-Calendar` -> start the software now if you've stopped it.
+`sudo service supervisor reload Inky-Calendar` -> any changes made to the software will not be implemented (except after rebooting) or after this command is run.
 
-What this function really does is creating an empty (white) text-box of given width and height. Then, it adds the text you want to add inside that box. If anything does not fit, it'll be made to fit in the text box by chopping letters off from the end of that word/sentence. At the moment, the function doesn't know where to add your text. Therefore, the last parameter that is required is the position on the display. The position is a tuple representing the coordinates (x,y), where (0,0) is the top left corner of the E-Paper.
-
-Here's an example:
-You want to add 'Hello World' at the top left corner of the E-Paper:
-`write_text(100, 20, 'Hello World!', (0,0))`
-This will create a text-box with a width of 100 and height of 20, add the text and place it at the top-left corner of the display.
-
-* `internet_available()`
-
-This function is checks if the internet is available at the moment. It returns `True` if internet is available and `False` if the internet could not be reached. This is pretty useful when you're making a module that uses something from the internet as it can be used to prevent code executions if the internet is not available.
-
-* `clear_image(section)`
-
-As the Inky-Calendar software does not use a blank image every time, it is required to 'erase' the current image. Image having just one page of paper. If you want to re-use the paper, you'd have to erase what you wrote on it before. This function does the same. Please head to the section *writing your own module* for more information.
-Usage:
-section refers to either `'top section'` or `'middle_section'` or `'bottom section'`, whichever one you're using.
-`clear_image('middle_section')`
-will erase the current contents of the middle section.
-
-* `crop_image(input_image, section)`
-
-As the software starts off with an image having the same size as the display, a function was required to 'cut' the image into pieces (or in this case, sections). After you've finished adding content on the section you've been working with, this function will crop the image to the dimensions of the section. Please head to the section *writing your own module* for more information.
-
-Usage:
-section refers to either `'top section'` or `'middle_section'` or `'bottom section'`, whichever one you're using.
-`crop_image(image, 'top_section')`
-
-Will crop the image to the size of the top-section. 
+## My Openweathermap API key isn't working
+If you've just recently created an API key, it will take some time before it is activated. Until then, using the non-activated key will not allow you to fetch weather data. This will lead to errors in the software (blank top-section). If that is the case, please wait for at least a few hours before retrying.
