@@ -14,6 +14,7 @@ Below are the customisations which can be done on the Calendar module.
 | `tomorrow_in_your_language`  | Choose a word in your language to be used in place of 'tomorrow'. **Default Value:**  `'tomorrow'`. Set to any other string to change the word for 'tomorrow' |
 | `at_in_your_language` | Choose a word in your language to be used in place of 'at'. **Default Value:**  `'at'`. Set to any other string to change the word for 'at' |
 | `event_icon` | Choose a style to highlight days with events.  **Default Value:**  `'square'`. Set to `'dot'` to use a dot to highlight days with events. The dot will be displayed just below the day of month. |
+| `fontsize` | Change the fonsize used by the Calendar module. **Default value:** `16`. Increase or decrease to change the fontsize|
 
 
 ## Adding birthdays to your Google Calendar
