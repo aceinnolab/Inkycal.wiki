@@ -1,4 +1,7 @@
 # Weather module (inkycal_weather)
+
+Location: `home/pi/Inky-Calendar/modules/inkycal_calendar.py`
+
 This is a documentation of the weather module. The weather module creates an image for the top section and contains weather details: Please note that you will need an openweathermap api-key and your location to fetch live weather. Instructions on how to get your api-key are found below.
 
 <img src="https://github.com/aceisace/Inky-Calendar/blob/master/Gallery/wiki/weather.png" width=500 >
