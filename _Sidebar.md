@@ -8,3 +8,5 @@
 * [Layout](https://github.com/aceisace/Inky-Calendar/wiki/Layout)
 ### Developer documentation
 * [Writing your own module](https://github.com/aceisace/Inky-Calendar/wiki/Writing-your-own-module)
+### Extras
+* [Hall of Fame](https://github.com/aceisace/Inky-Calendar/wiki/hall-of-fame)
