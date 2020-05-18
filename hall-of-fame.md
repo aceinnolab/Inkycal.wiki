@@ -7,7 +7,7 @@ See how others have built their own Inky-Calendar using the Inky-Calendar softwa
 # Photos
 * **Surak**
 "My inky calendar is running for quite a while already - it's inside an IKEA frame and the raspberry pi is glued inside. It works perfectly, with an uptime of months (it only reboots when someone removes it from electricity by accident)!"
-<img src="https://github.com/aceisace/Inky-Calendar/blob/refactoring/Gallery/wiki/surak-inkycal.jpg" width = 500>
+<img src="https://github.com/aceisace/Inky-Calendar/blob/dev_ver2_0/Gallery/wiki/surak-inkycal.jpg" width = 500>
 
 
 
