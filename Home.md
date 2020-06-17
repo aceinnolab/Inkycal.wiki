@@ -8,8 +8,8 @@ Although this software was written specifically for the 7.5" E-Paper (640x384) d
 * 5.83" E-Paper black-white-red/yellow
 * 7.5" E-Paper black-white (640x384px)
 * 7.5" E-Paper black-white-red/yellow (640x384px)
-* 7.5" E-Paper black-white (800x400px)
-* 7.5" E-Paper black-white-red/yellow (800x400px)
+* 7.5" E-Paper black-white (800x480px)
+* 7.5" E-Paper black-white-red/yellow (800x480px)
 
 ## Calendar Errors
 ```
