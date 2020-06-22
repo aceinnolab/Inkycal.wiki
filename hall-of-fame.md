@@ -10,6 +10,8 @@ See how others have built their own Inky-Calendar using the Inky-Calendar softwa
 <img src="https://github.com/aceisace/Inky-Calendar/blob/dev_ver2_0/Gallery/wiki/surak-inkycal.jpg" width = 500>
 
 
+* **Vitali**
 
+<img src="https://github.com/aceisace/Inky-Calendar/blob/dev_ver2_0/Gallery/wiki/vitali_inkycal_1.jpg" width = 450><img src="https://github.com/aceisace/Inky-Calendar/blob/dev_ver2_0/Gallery/wiki/vitali_inkycal_2.jpg" width=450>
  
 
