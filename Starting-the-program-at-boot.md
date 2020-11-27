@@ -12,12 +12,14 @@ What's more, it doesn't try to start a script with brute force (constantly tryin
 
 After installing via `sudo apt-get install supervisor`, a .conf file needs to be created in `etc/supervisor/conf.d`. The Installer creates the file `E-Paper.conf`, with the following content:
 
-* `[program:E-Paper]`
-* `command = sudo /usr/bin/python3.5 /home/pi/E-Paper-Calendar/Calendar/E-Paper.py`
-* `stdout_logfile = /home/pi/E-Paper-Calendar/E-Paper.log`
-* `stdout_logfile_maxbytes = 1MB`
-* `stderr_logfile = /home/pi/E-Paper-Calendar/E-Paper-err.log`
-* `stderr_logfile_maxbytes = 1MB`
+```
+[program:E-Paper]
+command = sudo /usr/bin/python3.5 /home/pi/E-Paper-Calendar/Calendar/E-Paper.py
+stdout_logfile = /home/pi/E-Paper-Calendar/E-Paper.log
+stdout_logfile_maxbytes = 1MB
+stderr_logfile = /home/pi/E-Paper-Calendar/E-Paper-err.log
+stderr_logfile_maxbytes = 1MB
+```
 
 In simple words, it starts the main script (stable.py) with python3.5, logs output in the file `E-Paper.log` inside the E-Paper-Calendar folder. Any errors are also logged in the file `E-Paper-err.log` in the same folder as the other log file.
 
