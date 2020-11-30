@@ -7,11 +7,13 @@ See how others have built their own Inky-Calendar using the Inky-Calendar softwa
 # Photos
 * **Surak**
 "My inky calendar is running for quite a while already - it's inside an IKEA frame and the raspberry pi is glued inside. It works perfectly, with an uptime of months (it only reboots when someone removes it from electricity by accident)!"
-<img src="https://github.com/aceisace/Inky-Calendar/blob/dev_ver2_0/Gallery/wiki/surak-inkycal.jpg" width = 500>
+<img src="https://github.com/aceisace/Inky-Calendar/blob/development/Gallery/wiki/surak-inkycal.jpg" width = 800>
 
 
 * **Vitali**
 
-<img src="https://github.com/aceisace/Inky-Calendar/blob/dev_ver2_0/Gallery/wiki/vitali_inkycal_1.jpg" width = 450><img src="https://github.com/aceisace/Inky-Calendar/blob/dev_ver2_0/Gallery/wiki/vitali_inkycal_2.jpg" width=450>
+<img src="https://github.com/aceisace/Inky-Calendar/blob/development/Gallery/wiki/vitali_inkycal_1.jpg" width = 500><img src="https://github.com/aceisace/Inky-Calendar/blob/development/Gallery/wiki/vitali_inkycal_2.jpg" width=500>
  
-
+* **Vilhelm**
+"So I couldn't find a good calendar with a lot of dummy data, so I've censored the entries, which isn't a very good demonstration, but I'm pretty happy with the frame and passepartout :)."
+<img src="https://raw.githubusercontent.com/aceisace/Inky-Calendar/development/Gallery/wiki/vilhelm-inkycal.jpg" width = 800>
