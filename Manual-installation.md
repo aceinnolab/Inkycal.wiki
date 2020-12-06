@@ -1,30 +1,38 @@
 # Manual installation
-In case the installer doesn't work, please follow the instructions below to manually install the Inky-Calendar software:
 
-* open the Terminal and run the following command:
+### Installing Inkycal
+```bash
+cd
+git clone https://github.com/aceisace/Inkycal
+cd Inkycal
+pip3 install -e ./
+```
 
-`cd /home/"$USER" && git clone https://github.com/aceisace/Inky-Calendar`
+### Creating file to run Inkycal
+Open Terminal and run the following commands:
+```bash
+cd
+nano inky_run.py
+```
+Paste the following content in the empty `inky_run.py` file:
+```python
+from inkycal import Inkycal # Import Inkycal
 
-This will take some time as it will download 120 megabytes of data.
+inky = Inkycal(render = True) # Initialise Inkycal
+# If your settings.json file is not in /boot, use the full path: inky = Inkycal('path/to/settings.json', render=True)
+inky.test()  # test if Inkycal can be run correctly, running this will show a bit of info for each module
+inky.run()   # If there were no issues, you can run Inkycal nonstop
+```
 
-* Install dependencies:
+### Auto starting at boot
+Run the following commands to enable startup at boot:
+```bash
+crontab -e
+```
+Choose `nano` if you are prompted to select an editor, then go to the last line of the file and add the following:
+```bash
+@reboot python3 /home/$USER/inky_run.py &
+```
 
-`cd /home/"$USER"/Inky-Calendar && pip3 install -r requirements.txt`
-
-If you get some red lines (errors), please run: `pip3 install Pillow`
-
-* Create symlinks (symbolic links) for the settings file and configuration file:
-
-`ln -s /home/pi/Inky-Calendar/settings/settings.py /home/pi/Inky-Calendar/modules/`
-
-`ln -s /home/pi/Inky-Calendar/settings/configuration.py /home/pi/Inky-Calendar/modules/`
-
-* Add your settings
-
-`cd /home/$USER/Inky-Calendar/settings`
-
-open the settings-web-ui and enter your details. Click generate and follow the instructions at the bottom of the file.
-
-* Run the new software 
-
-`cd /home/$USER/Inky-Calendar/modules && python3 inkycal.py`
+### Running local version of web-UI
+coming soon...
