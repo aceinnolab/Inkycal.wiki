@@ -23,6 +23,11 @@ Sorry to hear that. You can get more detailed answers on Discord, but try the fo
 * Double check you have selected the correct e-paper model from the web-ui. If you are in doubt, double check the resolution of the E-Paper display
 * Issue with wiring, e.g. Ribbon cables. Please double check if everything is connected properly. If in doubt, use Discord to ask for help.
 
+### Troubleshooting iCalendars
+<img src="https://raw.githubusercontent.com/aceisace/Inkycal/development/Gallery/wiki/ical_get_url.webp" width="800">
+
+
+
 ### I found a bug or issue, what do I do?
 ---
 If you are on Github, you can report the issue via the [ISSUES](https://github.com/aceisace/Inkycal/issues) button. Create a new Issue stating what went wrong and what you expected.
