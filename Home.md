@@ -24,8 +24,27 @@ Sorry to hear that. You can get more detailed answers on Discord, but try the fo
 * Issue with wiring, e.g. Ribbon cables. Please double check if everything is connected properly. If in doubt, use Discord to ask for help.
 
 ### Troubleshooting iCalendars
+---
+Below is a clip on how to get the iCalendar link in iCal format on Google Calendar:
 <img src="https://raw.githubusercontent.com/aceisace/Inkycal/development/Gallery/wiki/ical_get_url.webp" width="800">
 
+Use the link from [Secret address in iCal format]. If you are having troubles, please check if your iCalendar link is valid here:
+[iCalendar Validator](https://icalendar.org/validator.html)
+
+### Debugging help
+---
+Inkycal logs events and errors on both the console and a log file.
+
+Inkycal can be run manually with:
+```
+python3 /home/pi/inky_run.py
+```
+which will show logs and errors directly.
+
+The log file can be found here:
+```
+Inkycal/logs/inkycal.log
+```
 
 
 ### I found a bug or issue, what do I do?
