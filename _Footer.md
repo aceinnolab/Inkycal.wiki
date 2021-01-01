@@ -1,1 +1,1 @@
-Copyright © (2019-2021) Inkycal Project by [Aceinnolab](https://aceinnolab.com)
+Inkycal Project of [aceinnolab](https://aceinnolab.com) Copyright © (2018-2021)
