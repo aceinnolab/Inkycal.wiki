@@ -1,5 +1,5 @@
 ### Documentation
-* [Readthedocs](https://inkycal.readthedocs.io/en/release-2.0.0/)
+* [Readthedocs](https://inkycal.readthedocs.io/en/main/)
 * [Manual Installation](https://github.com/aceisace/Inkycal/wiki/Manual-installation)
 
 ### Configuration
