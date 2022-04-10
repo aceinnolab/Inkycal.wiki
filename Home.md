@@ -26,7 +26,7 @@ Sorry to hear that. You can get more detailed answers on Discord, but try the fo
 ### Troubleshooting iCalendars
 ---
 Below is a clip on how to get the iCalendar link in iCal format on Google Calendar:
-<img src="https://raw.githubusercontent.com/aceisace/Inkycal/development/Gallery/wiki/ical_get_url.webp" width="800">
+<img src="https://raw.githubusercontent.com/aceisace/Inkycal/assets/Wiki/ical_get_url.webp" width="800">
 
 Use the link from [Secret address in iCal format]. If you are having troubles, please check if your iCalendar link is valid here:
 [iCalendar Validator](https://icalendar.org/validator.html)
