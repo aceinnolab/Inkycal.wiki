@@ -32,7 +32,7 @@ _"So I couldn't find a good calendar with a lot of dummy data, so I've censored 
 
 _"I had a picture frame, but I decided since this is my beta/testing display I would go naked. Printed two corner holders and used a clear case that came with my pi zero and a little bit of sticky tack to hold it all up"_
 
-<img src="https://raw.githubusercontent.com/aceisace/Inkycal/assets/Wiki/veboda_inkycal.jpg" width="800">
+<img src="https://raw.githubusercontent.com/aceisace/Inkycal/assets/Wiki/eboda_inkycal.jpg" width="800">
 <hr>
 
 * **Worstface**
