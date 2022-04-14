@@ -1,6 +1,5 @@
 ### Documentation
 * [Readthedocs](https://inkycal.readthedocs.io/en/main/)
-* [Manual Installation](https://github.com/aceisace/Inkycal/wiki/Manual-installation)
 
 ### Configuration
 * [WEB-UI](https://aceisace.eu.pythonanywhere.com/inkycal-config-v2-0-0)
