@@ -15,7 +15,10 @@ The following E-Paper displays from waveshare/GoodDisplay are supported:
 * 4.2" E-Paper (all variants)
 * 5.83" E-Paper (all variants)
 * 7.5" E-Paper (all variants)
-* 9.7" E-Paper (all variants)
+* 9.7" parallel E-Paper 
+* 7.8" parallel E-Paper
+* 10.3" parallel E-Paper
+* 12.48" E-Paper (all variants)
 
 ### Help! I installed Inkycal but my E-Paper is not showing anything
 ---
@@ -36,8 +39,9 @@ Use the link from [Secret address in iCal format]. If you are having troubles, p
 Inkycal logs events and errors on both the console and a log file.
 
 Inkycal can be run manually with:
-```
-python3 /home/pi/inky_run.py
+```bash
+cd $HOME && source/venv/bin activate 
+python3 inky_run.py
 ```
 which will show logs and errors directly.
 
@@ -50,11 +54,4 @@ Inkycal/logs/inkycal.log
 ### I found a bug or issue, what do I do?
 ---
 If you are on Github, you can report the issue via the [ISSUES](https://github.com/aceisace/Inkycal/issues) button. Create a new Issue stating what went wrong and what you expected.
-
-### I get errors with numpy: numpy is not installed
-This is a known issue, but it's not related to Inkycal, but the Raspberry Pi OS itself. If you encounter this issue, please run:
-```bash
-pip3 uninstall numpy
-```
-
 
