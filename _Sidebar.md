@@ -9,4 +9,5 @@
 
 ### Extras
 * [Hall of Fame](https://github.com/aceisace/Inky-Calendar/wiki/hall-of-fame)
+* [Sponsors](https://github.com/aceisace/Inky-Calendar/wiki/Sponsors)
 * [3D-printer files](https://github.com/aceisace/Inky-Calendar/wiki/3D-printable-files)
