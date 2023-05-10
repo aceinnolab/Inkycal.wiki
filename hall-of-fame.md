@@ -70,3 +70,10 @@ Now all looks good and I'm happy with my Inkycal. 😊"_
 <img src="https://raw.githubusercontent.com/aceisace/Inkycal/assets/Wiki/whiteman156_inkycal_1.jpg" width="800">
 <img src="https://raw.githubusercontent.com/aceisace/Inkycal/assets/Wiki/whiteman156_inkycal_2.jpg" width="800">
 <hr>
+
+* **dan**
+_"Couldn’t be more thrilled🥳"_
+
+<img src="https://raw.githubusercontent.com/aceisace/Inkycal/assets/Wiki/dan_inkycal_1.jpg" width="800">
+<img src="https://raw.githubusercontent.com/aceisace/Inkycal/assets/Wiki/dan_inkycal_2.jpg" width="800">
+<hr>
