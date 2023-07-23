@@ -2,7 +2,7 @@
 
 ### At a glance
 ---
-* [Documentation](https://inkycal.readthedocs.io/en/main/)
+* [Documentation](https://aceinnolab.github.io/Inkycal/)
 * [Web-UI](https://aceisace.eu.pythonanywhere.com/inkycal-config-v2-0-0)
 * [Create SSH File](https://aceisace.eu.pythonanywhere.com/create_ssh)
 * [Create Wifi-config file](https://aceisace.eu.pythonanywhere.com/setup_wifi)
