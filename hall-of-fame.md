@@ -77,3 +77,11 @@ _"Couldn’t be more thrilled🥳"_
 <img src="https://raw.githubusercontent.com/aceisace/Inkycal/assets/Wiki/dan_inkycal_1.jpg" width="800">
 <img src="https://raw.githubusercontent.com/aceisace/Inkycal/assets/Wiki/dan_inkycal_2.jpg" width="800">
 <hr>
+
+* **SimonK**
+_"My setup uses an 1200 mAh Battery (PiSugar2). So my calendar does not need to be plugged in. Every morning it turns on at 7 o'clock and starts refreshing the display. At 07:07 it powers down until next morning. I can charge it via micro-USB and it lasts for at least two weeks. Unfortunately it won´t start while day-light-saving-time is changed and I need to set the correct time manually.
+But me an my family are very happy to use this calendar."_
+
+<img src="https://raw.githubusercontent.com/aceisace/Inkycal/assets/Wiki/SimonK_inkycal_1.jpg" width="800">
+<img src="https://raw.githubusercontent.com/aceisace/Inkycal/assets/Wiki/SimonK_inkycal_2.jpg" width="800">
+<hr>
