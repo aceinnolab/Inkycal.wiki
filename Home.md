@@ -16,14 +16,6 @@ Sorry to hear that. You can get more detailed answers on Discord, but try the fo
 * Double check you have selected the correct e-paper model from the web-ui. If you are in doubt, double check the resolution of the E-Paper display
 * Issue with wiring, e.g. Ribbon cables. Please double check if everything is connected properly. If in doubt, use Discord to ask for help.
 
-### Troubleshooting iCalendars
----
-Below is a clip on how to get the iCalendar link in iCal format on Google Calendar:
-<img src="https://raw.githubusercontent.com/aceisace/Inkycal/assets/Wiki/ical_get_url.webp" width="800">
-
-Use the link from [Secret address in iCal format]. If you are having troubles, please check if your iCalendar link is valid here:
-[iCalendar Validator](https://icalendar.org/validator.html)
-
 ### Debugging help
 ---
 Inkycal logs events and errors on both the console and a log file.
