@@ -1,8 +1,8 @@
 ### Documentation
 * [Readthedocs](https://inkycal.readthedocs.io/en/main/)
 
-### Configuration
-* [WEB-UI](https://aceisace.eu.pythonanywhere.com/inkycal-config-v2-0-0)
+### Inkycal Web-UI
+* [WEB-UI](https://aceinnolab.com/inkycal/ui)
 
 ### Developer documentation
 * [Writing your own module](https://github.com/aceisace/inkycal_template)
