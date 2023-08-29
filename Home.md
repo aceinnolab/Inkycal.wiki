@@ -4,18 +4,11 @@
 ---
 * [Documentation](https://aceinnolab.github.io/Inkycal/)
 * [Web-UI](https://aceinnolab.com/inkycal/ui)
+* [Discord support server](https://discord.gg/sHYKeSM)
 
-
-### Supported E-Paper Displays
----
-The following E-Paper displays from waveshare/GoodDisplay are supported:
-* 4.2" E-Paper (all variants)
-* 5.83" E-Paper (all variants)
-* 7.5" E-Paper (all variants)
-* 9.7" parallel E-Paper 
-* 7.8" parallel E-Paper
-* 10.3" parallel E-Paper
-* 12.48" E-Paper (all variants)
+### Module-specific help:
+* [Weather module (openweathermap)](https://github.com/aceinnolab/Inkycal/wiki/Openweathermap)
+* [Agenda/Calendar](https://github.com/aceinnolab/Inkycal/wiki/Calendar-Agenda)
 
 ### Help! I installed Inkycal but my E-Paper is not showing anything
 ---
