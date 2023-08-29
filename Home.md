@@ -3,10 +3,7 @@
 ### At a glance
 ---
 * [Documentation](https://aceinnolab.github.io/Inkycal/)
-* [Web-UI](https://aceisace.eu.pythonanywhere.com/inkycal-config-v2-0-0)
-* [Create SSH File](https://aceisace.eu.pythonanywhere.com/create_ssh)
-* [Create Wifi-config file](https://aceisace.eu.pythonanywhere.com/setup_wifi)
-* [Manual installation](https://github.com/aceisace/Inkycal/wiki/Manual-installation)
+* [Web-UI](https://aceinnolab.com/inkycal/ui)
 
 
 ### Supported E-Paper Displays
