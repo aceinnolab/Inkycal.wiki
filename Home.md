@@ -5,6 +5,8 @@
 * [Documentation](https://aceinnolab.github.io/Inkycal/)
 * [Web-UI](https://aceinnolab.com/inkycal/ui)
 * [Discord support server](https://discord.gg/sHYKeSM)
+* [3D-printer files](https://github.com/aceinnolab/Inkycal/wiki/3D-printable-files)
+* [Hall of fame](https://github.com/aceinnolab/Inkycal/wiki/hall-of-fame)
 
 ### Module-specific help:
 * [Weather module (openweathermap)](https://github.com/aceinnolab/Inkycal/wiki/Openweathermap)
