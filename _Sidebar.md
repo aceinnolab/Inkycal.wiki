@@ -4,6 +4,9 @@
 ### Inkycal Web-UI
 * [WEB-UI](https://aceinnolab.com/inkycal/ui)
 
+### PiSugar support
+* [PiSugar support](https://github.com/aceinnolab/Inkycal/wiki/PiSugar-support)
+
 ### Developer documentation
 * [Writing your own module](https://github.com/aceinnolab/inkycal_template)
 
