@@ -8,6 +8,21 @@ Alternatively you can post the images in the #hall-of-fame channel on Discord.
 
 # Photos
 
+* **eboda**
+_Made a minimalist stand for the 7.5" screen, if anyone's interested! https://www.printables.com/model/768050-minimal-epaper-display-stand-for-waveshare-75-disp_
+<img src="https://raw.githubusercontent.com/aceisace/Inkycal/assets/Wiki/inkycal_eboda.JPG" width="800">
+<hr>
+
+* **terrandel**
+_Got my build set up for a family calendar! My son loves it and so do I. Set it up with the newest release of the inkycal web interface (I like it better than the previous one! Love the definitions especially). It's a great project!_
+<img src="https://raw.githubusercontent.com/aceisace/Inkycal/assets/Wiki/terrandel_inkycal.jpg" width="800">
+<hr>
+
+* **giacomelli**
+_Thanks to ace for the good job! I was able to build a personal photo frame with inkycal and a 9.7" waveshare epaper. I designed and 3D-printed 4 parts to assemble the back of the frame holding the display and boards (controler and Pi Zero WH). STL-files will be shared on cults3D. Slideshow is installed as the only module, sized up to 100%_
+<img src="https://raw.githubusercontent.com/aceisace/Inkycal/assets/Wiki/giacomelli_front.jpg" width="800">
+<img src="https://raw.githubusercontent.com/aceisace/Inkycal/assets/Wiki/giacomelli_back.jpg" width="800">
+<hr>
 
 * **SimonK**
 _"My setup uses an 1200 mAh Battery (PiSugar2). So my calendar does not need to be plugged in. Every morning it turns on at 7 o'clock and starts refreshing the display. At 07:07 it powers down until next morning. I can charge it via micro-USB and it lasts for at least two weeks. Unfortunately it won´t start while day-light-saving-time is changed and I need to set the correct time manually.
