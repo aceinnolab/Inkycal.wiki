@@ -13,4 +13,4 @@
 ### Extras
 * [Hall of Fame](https://github.com/aceinnolab/Inkycal/wiki/hall-of-fame)
 * [Sponsors](https://github.com/aceinnolab/Inky-Calendar/wiki/Sponsors)
-* [3D-printer files](https://github.com/aceinnolab/Inky-Calendar/wiki/3D-printable-files)
+* [3D-printer files](https://github.com/aceinnolab/Inkycal/wiki/3D-printable-files)
