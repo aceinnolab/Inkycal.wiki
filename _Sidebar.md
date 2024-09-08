@@ -2,7 +2,7 @@
 * [Inkycal documentation](https://aceinnolab.github.io/Inkycal/)
 
 ### Inkycal Web-UI
-* [WEB-UI](https://aceinnolab.com/inkycal/ui)
+* [WEB-UI](https://inkycal.aceinnolab.com/ui)
 
 ### PiSugar support
 * [PiSugar support](https://github.com/aceinnolab/Inkycal/wiki/PiSugar-support)
