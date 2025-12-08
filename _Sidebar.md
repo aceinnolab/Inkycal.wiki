@@ -10,6 +10,9 @@
 ### Developer documentation
 * [Writing your own module](https://github.com/aceinnolab/inkycal_template)
 
+### InkycalOS-Lite
+* [Setting up InkycalOS-Lite](#)
+
 ### Extras
 * [Hall of Fame](https://github.com/aceinnolab/Inkycal/wiki/hall-of-fame)
 * [Sponsors](https://github.com/aceinnolab/Inky-Calendar/wiki/Sponsors)
