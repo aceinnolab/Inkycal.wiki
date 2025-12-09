@@ -19,7 +19,7 @@
 
 #### Setting up user-data and network
 - Since Raspberry Pi Imager does not have an option to set the username and network details, we have to manually set this up
-- Visit the [Inkycal Raspberry Pi config page] and add your details, except the username and the hostname
+- Visit the [Inkycal Raspberry Pi config page](https://inkycal.aceinnolab.com/rpi-config) and add your details, except the username and the hostname
 - Click on generate and download both files
 - Copy these files into the bootfs folder, this is the one that's visible after flashing the OS. If you don't see this folder, take out the microSD card and re-insert it in your PC. It will ask you to overwrite the existing files, click on yes to overwrite
 
