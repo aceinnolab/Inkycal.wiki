@@ -11,7 +11,7 @@
 * [Writing your own module](https://github.com/aceinnolab/inkycal_template)
 
 ### InkycalOS-Lite
-* [Setting up InkycalOS-Lite](#)
+* [Setting up InkycalOS-Lite](https://github.com/aceinnolab/Inkycal/wiki/InkycalOS%E2%80%90Lite)
 
 ### Extras
 * [Hall of Fame](https://github.com/aceinnolab/Inkycal/wiki/hall-of-fame)
