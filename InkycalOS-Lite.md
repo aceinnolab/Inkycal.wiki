@@ -4,11 +4,10 @@
 
 #### Getting access to InkycalOS-Lite
 
-- InkycalOS-Lite can be downloaded after sponsoring Inkycal via GitHub sponsors
-- You will receive a generic mail from me via GitHub, asking you to send me a mail (you can forward the sponsor details, it's not a must)
-- A wetransfer link will be sent to you shortly - usually within a few hours, maximum within a day
-- You can then download InkyCalOS-Lite. Ensure a good Wi-Fi connection as it's still around 2GB in size
-- You don't need to sponsor again if the link is expired - send me a mail and I'll send you the updated link
+- InkycalOS-Lite can be downloaded after sponsoring Inkycal via [GitHub sponsors](https://github.com/sponsors/aceisace). Please choose the one-time option for InkycalOS-Lite
+- Forward the sponsoring confirmation-mail to the mail provided after sponsoring. You'll get a mail saying your email is now registered
+- Visit the [InkycalOS-Lite download page](https://inkycal.aceinnolab.com/inkycal-os-lite) to get your download link. Don't worry if you missed it, you can always download it later too
+- When there is a new release, you will receive a mail from us and can download it too
 
 #### Flashing InkyCalOS-Lite
 - Download [Raspberry Pi Imager](https://www.raspberrypi.com/software/) and install it. At the time of writing this, version 2.0 is the latest version
